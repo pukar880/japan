@@ -1,0 +1,1 @@
+{!! $bookingSel->email_description ?? '' !!}

@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+body, h1, h2, h3, h4, h5, h6, a, span,.btn,.form-body {
+    font-family: "Poppins",sans-serif;
+}
+
+.m-login.m-login--1 .m-login__aside {
+    width: 680px !important;
+}
