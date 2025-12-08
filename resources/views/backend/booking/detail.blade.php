@@ -3,28 +3,28 @@
     <title>{{ $title ?? config('app.name') }}</title>
 @endsection
 @section('css')
-    <link href="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/jquery-multi-select/css/multi-select.css') }}" rel="stylesheet"
+    <link href="{{ url(asset('pages . '/global/plugins/jquery-multi-select/css/multi-select.css') }}" rel="stylesheet"
         type="text/css" />
-    <link href="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/select2/css/select2.min.css') }}" rel="stylesheet"
+    <link href="{{ url(asset('pages . '/global/plugins/select2/css/select2.min.css') }}" rel="stylesheet"
         type="text/css">
-    <link href="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/select2/css/select2-bootstrap.min.css') }}" rel="stylesheet"
+    <link href="{{ url(asset('pages . '/global/plugins/select2/css/select2-bootstrap.min.css') }}" rel="stylesheet"
         type="text/css">
-    <link href="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/bootstrap-touchspin/bootstrap.touchspin.css') }}"
+    <link href="{{ url(asset('pages . '/global/plugins/bootstrap-touchspin/bootstrap.touchspin.css') }}"
         rel="stylesheet" type="text/css" />
 
-    <link href="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css') }}"
+    <link href="{{ url(asset('pages . '/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css') }}"
         rel="stylesheet" type="text/css" />
 
 
-    <link href="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css') }}"
+    <link href="{{ url(asset('pages . '/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css') }}"
         rel="stylesheet" type="text/css" />
-    <link href="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css') }}"
+    <link href="{{ url(asset('pages . '/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css') }}"
         rel="stylesheet" type="text/css" />
-    <link href="{{ url(RESOURCES_BACK_ASSETS . '/global/css/plugins.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ url(asset('pages . '/global/css/plugins.min.css') }}" rel="stylesheet" type="text/css" />
 
-    <link href="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css') }}"
+    <link href="{{ url(asset('pages . '/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css') }}"
         rel="stylesheet" type="text/css" />
-    <link href="{{ url(RESOURCES_BACK_ASSETS . '/layouts/layout/css/bootstrap-lightbox.min.css') }}" rel="stylesheet"
+    <link href="{{ url(asset('pages . '/layouts/layout/css/bootstrap-lightbox.min.css') }}" rel="stylesheet"
         type="text/css" />
 
     <style>
@@ -904,31 +904,31 @@
 @endsection
 
 @section('script')
-    <script src="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/jquery-validation/js/jquery.validate.min.js') }}"
+    <script src="{{ url(asset('pages . '/global/plugins/jquery-validation/js/jquery.validate.min.js') }}"
         type="text/javascript"></script>
-    <script src="{{ url('resources/views/backend/booking/validation.js') }}" type="text/javascript"></script>
-    <script src="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/select2/js/select2.full.min.js') }}"
+    <script src="{{ url('backend-js/booking/validation.js') }}" type="text/javascript"></script>
+    <script src="{{ url(asset('pages . '/global/plugins/select2/js/select2.full.min.js') }}"
         type="text/javascript"></script>
 
-    <script src="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/bootstrap-touchspin/bootstrap.touchspin.js') }}"
+    <script src="{{ url(asset('pages . '/global/plugins/bootstrap-touchspin/bootstrap.touchspin.js') }}"
         type="text/javascript"></script>
-    <script src="{{ url('resources/views/backend/booking/components-bootstrap-touchspin.js') }}" type="text/javascript">
+    <script src="{{ url('backend-js/booking/components-bootstrap-touchspin.js') }}" type="text/javascript">
     </script>
 
-    {{--    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js')}}" type="text/javascript"></script> --}}
-    <script src="{{ url('resources/views/backend/booking/bootstrap-switch.js') }}" type="text/javascript"></script>
+    {{--    <script src="{{asset('backend_assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js')}}" type="text/javascript"></script> --}}
+    <script src="{{ url('backend-js/booking/bootstrap-switch.js') }}" type="text/javascript"></script>
 
-    <script src="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js') }}"
+    <script src="{{ url(asset('pages . '/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js') }}"
         type="text/javascript"></script>
-    <script src="{{ url(RESOURCES_BACK_ASSETS . '/pages/scripts/components-date-time-pickers.min.js') }}"
+    <script src="{{ url(asset('pages . '/pages/scripts/components-date-time-pickers.min.js') }}"
         type="text/javascript"></script>
-    <script src="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js') }}"
+    <script src="{{ url(asset('pages . '/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js') }}"
         type="text/javascript"></script>
 
 
-    <script src="{{ url(RESOURCES_BACK_ASSETS . '/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js') }}"
+    <script src="{{ url(asset('pages . '/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js') }}"
         type="text/javascript"></script>
-    <script src="{{ url(RESOURCES_BACK_ASSETS . '/layouts/layout/scripts/bootstrap-lightbox.min.js') }}"
+    <script src="{{ url(asset('pages . '/layouts/layout/scripts/bootstrap-lightbox.min.js') }}"
         type="text/javascript"></script>
     <script>
         $('#additional_stop').on('change.bootstrapSwitch', function(e) {

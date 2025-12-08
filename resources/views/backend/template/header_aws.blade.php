@@ -15,30 +15,30 @@
 <meta content="" name="author"/>
 <meta name="csrf-token" content="<?= csrf_token() ?>">
 <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css"/>
-{{--<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/font-awesome/css/font-awesome.min.css')}}" rel="stylesheet" type="text/css"/>--}}
-{{--<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/simple-line-icons/simple-line-icons.min.css')}}" rel="stylesheet" type="text/css"/>--}}
-{{--<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet" type="text/css"/>--}}
-{{--<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/uniform/css/uniform.default.css')}}" rel="stylesheet" type="text/css"/>--}}
-{{--<link href="{{url(RESOURCES_BACK_ASSETS.'/global/css/components.min.css')}}" rel="stylesheet" id="style_components" type="text/css"/>--}}
-{{--<link href="{{url(RESOURCES_BACK_ASSETS.'/layouts/layout/css/layout.css')}}" rel="stylesheet" type="text/css"/>--}}
-{{--<link href="{{url(RESOURCES_BACK_ASSETS.'/layouts/layout/css/themes/darkblue.css')}}" rel="stylesheet" type="text/css" id="style_color"/>--}}
-{{--<script src="{{url(RESOURCES_BACK_ASSETS.'/layouts/layout/scripts/toastr_2_1_4_jquery.min.js')}}" type="text/javascript"></script>--}}
-{{--<script src="{{url(RESOURCES_BACK_ASSETS.'/layouts/layout/scripts/toastr.min.js')}}" type="text/javascript"></script>--}}
-{{--<link href="{{url(RESOURCES_BACK_ASSETS.'/layouts/layout/scripts/toastr.min.css')}}" rel="stylesheet" type="text/css"/>--}}
-{{--<link href="{{url(RESOURCES_BACK_ASSETS.'/layouts/layout/css/custom.css')}}" rel="stylesheet" type="text/css"/>--}}
+{{--<link href="{{asset('backend_assets/global/plugins/font-awesome/css/font-awesome.min.css')}}" rel="stylesheet" type="text/css"/>--}}
+{{--<link href="{{asset('backend_assets/global/plugins/simple-line-icons/simple-line-icons.min.css')}}" rel="stylesheet" type="text/css"/>--}}
+{{--<link href="{{asset('backend_assets/global/plugins/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet" type="text/css"/>--}}
+{{--<link href="{{asset('backend_assets/global/plugins/uniform/css/uniform.default.css')}}" rel="stylesheet" type="text/css"/>--}}
+{{--<link href="{{asset('backend_assets/global/css/components.min.css')}}" rel="stylesheet" id="style_components" type="text/css"/>--}}
+{{--<link href="{{asset('layouts/layout/css/layout.css')}}" rel="stylesheet" type="text/css"/>--}}
+{{--<link href="{{asset('layouts/layout/css/themes/darkblue.css')}}" rel="stylesheet" type="text/css" id="style_color"/>--}}
+{{--<script src="{{asset('layouts/layout/scripts/toastr_2_1_4_jquery.min.js')}}" type="text/javascript"></script>--}}
+{{--<script src="{{asset('layouts/layout/scripts/toastr.min.js')}}" type="text/javascript"></script>--}}
+{{--<link href="{{asset('layouts/layout/scripts/toastr.min.css')}}" rel="stylesheet" type="text/css"/>--}}
+{{--<link href="{{asset('layouts/layout/css/custom.css')}}" rel="stylesheet" type="text/css"/>--}}
 
 
-<link href="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/global/plugins/font-awesome/css/font-awesome.min.css'}}" rel="stylesheet" type="text/css"/>
-<link href="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/global/plugins/simple-line-icons/simple-line-icons.min.css'}}" rel="stylesheet" type="text/css"/>
-<link href="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap/css/bootstrap.min.css'}}" rel="stylesheet" type="text/css"/>
-<link href="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/global/plugins/uniform/css/uniform.default.css'}}" rel="stylesheet" type="text/css"/>
-<link href="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/global/css/components.min.css'}}" rel="stylesheet" type="text/css"/>
-<link href="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/layouts/layout/css/layout.css'}}" rel="stylesheet" type="text/css"/>
-<link href="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/layouts/layout/css/themes/darkblue.css'}}" rel="stylesheet" type="text/css"/>
-<link href="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/layouts/layout/scripts/toastr_2_1_4_jquery.min.js'}}" rel="stylesheet" type="text/css"/>
-<link href="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/layouts/layout/scripts/toastr.min.js'}}" rel="stylesheet" type="text/css"/>
-<link href="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/layouts/layout/scripts/toastr.min.css'}}" rel="stylesheet" type="text/css"/>
-<link href="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/layouts/layout/css/custom.css'}}" rel="stylesheet" type="text/css"/>
+<link href="https://pioneersoftech.com/vbooking/{{asset('pages.'/global/plugins/font-awesome/css/font-awesome.min.css'}}" rel="stylesheet" type="text/css"/>
+<link href="https://pioneersoftech.com/vbooking/{{asset('pages.'/global/plugins/simple-line-icons/simple-line-icons.min.css'}}" rel="stylesheet" type="text/css"/>
+<link href="https://pioneersoftech.com/vbooking/{{asset('pages.'/global/plugins/bootstrap/css/bootstrap.min.css'}}" rel="stylesheet" type="text/css"/>
+<link href="https://pioneersoftech.com/vbooking/{{asset('pages.'/global/plugins/uniform/css/uniform.default.css'}}" rel="stylesheet" type="text/css"/>
+<link href="https://pioneersoftech.com/vbooking/{{asset('pages.'/global/css/components.min.css'}}" rel="stylesheet" type="text/css"/>
+<link href="https://pioneersoftech.com/vbooking/{{asset('pages.'/layouts/layout/css/layout.css'}}" rel="stylesheet" type="text/css"/>
+<link href="https://pioneersoftech.com/vbooking/{{asset('pages.'/layouts/layout/css/themes/darkblue.css'}}" rel="stylesheet" type="text/css"/>
+<link href="https://pioneersoftech.com/vbooking/{{asset('pages.'/layouts/layout/scripts/toastr_2_1_4_jquery.min.js'}}" rel="stylesheet" type="text/css"/>
+<link href="https://pioneersoftech.com/vbooking/{{asset('pages.'/layouts/layout/scripts/toastr.min.js'}}" rel="stylesheet" type="text/css"/>
+<link href="https://pioneersoftech.com/vbooking/{{asset('pages.'/layouts/layout/scripts/toastr.min.css'}}" rel="stylesheet" type="text/css"/>
+<link href="https://pioneersoftech.com/vbooking/{{asset('pages.'/layouts/layout/css/custom.css'}}" rel="stylesheet" type="text/css"/>
 
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.1/bootstrap3-typeahead.min.js"></script>

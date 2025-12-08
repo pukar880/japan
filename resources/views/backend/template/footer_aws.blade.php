@@ -6,28 +6,28 @@
     </div>
 </div>
 {{--<!--[if lt IE 9]>--}}
-{{--<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/respond.min.js')}}"></script>--}}
-{{--<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/excanvas.min.js')}}"></script>--}}
+{{--<script src="{{asset('backend_assets/global/plugins/respond.min.js')}}"></script>--}}
+{{--<script src="{{asset('backend_assets/global/plugins/excanvas.min.js')}}"></script>--}}
 {{--<![endif]-->--}}
-{{--<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap/js/bootstrap.min.js')}}" type="text/javascript"></script>--}}
-{{--<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/js.cookie.min.js')}}" type="text/javascript"></script>--}}
-{{--<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js')}}" type="text/javascript"></script>--}}
-{{--<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/uniform/jquery.uniform.min.js')}}" type="text/javascript"></script>--}}
-{{--<script src="{{url(RESOURCES_BACK_ASSETS.'/global/scripts/app.min.js')}}" type="text/javascript"></script>--}}
-{{--<script src="{{url(RESOURCES_BACK_ASSETS.'/layouts/layout/scripts/layout.min.js')}}" type="text/javascript"></script>--}}
+{{--<script src="{{asset('backend_assets/global/plugins/bootstrap/js/bootstrap.min.js')}}" type="text/javascript"></script>--}}
+{{--<script src="{{asset('backend_assets/global/plugins/js.cookie.min.js')}}" type="text/javascript"></script>--}}
+{{--<script src="{{asset('backend_assets/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js')}}" type="text/javascript"></script>--}}
+{{--<script src="{{asset('backend_assets/global/plugins/uniform/jquery.uniform.min.js')}}" type="text/javascript"></script>--}}
+{{--<script src="{{asset('backend_assets/global/scripts/app.min.js')}}" type="text/javascript"></script>--}}
+{{--<script src="{{asset('layouts/layout/scripts/layout.min.js')}}" type="text/javascript"></script>--}}
 
-{{--<link href="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/layouts/layout/css/custom.css'}}" rel="stylesheet" type="text/css"/>--}}
+{{--<link href="https://pioneersoftech.com/vbooking/{{asset('pages.'/layouts/layout/css/custom.css'}}" rel="stylesheet" type="text/css"/>--}}
 
 <!--[if lt IE 9]>
-<script src="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/global/plugins/respond.min.js'}}"></script>
-<script src="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/global/plugins/excanvas.min.js'}}"></script>
+<script src="https://pioneersoftech.com/vbooking/{{asset('pages.'/global/plugins/respond.min.js'}}"></script>
+<script src="https://pioneersoftech.com/vbooking/{{asset('pages.'/global/plugins/excanvas.min.js'}}"></script>
 <![endif]-->
-<script src="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap/js/bootstrap.min.js'}}" type="text/javascript"></script>
-<script src="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/global/plugins/js.cookie.min.js'}}" type="text/javascript"></script>
-<script src="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js'}}" type="text/javascript"></script>
-<script src="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/global/plugins/uniform/jquery.uniform.min.js'}}" type="text/javascript"></script>
-<script src="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/global/scripts/app.min.js'}}" type="text/javascript"></script>
-<script src="https://pioneersoftech.com/vbooking/{{RESOURCES_BACK_ASSETS.'/layouts/layout/scripts/layout.min.js'}}" type="text/javascript"></script>
+<script src="https://pioneersoftech.com/vbooking/{{asset('pages.'/global/plugins/bootstrap/js/bootstrap.min.js'}}" type="text/javascript"></script>
+<script src="https://pioneersoftech.com/vbooking/{{asset('pages.'/global/plugins/js.cookie.min.js'}}" type="text/javascript"></script>
+<script src="https://pioneersoftech.com/vbooking/{{asset('pages.'/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js'}}" type="text/javascript"></script>
+<script src="https://pioneersoftech.com/vbooking/{{asset('pages.'/global/plugins/uniform/jquery.uniform.min.js'}}" type="text/javascript"></script>
+<script src="https://pioneersoftech.com/vbooking/{{asset('pages.'/global/scripts/app.min.js'}}" type="text/javascript"></script>
+<script src="https://pioneersoftech.com/vbooking/{{asset('pages.'/layouts/layout/scripts/layout.min.js'}}" type="text/javascript"></script>
 
 
 

@@ -1,7 +1,7 @@
 @extends('backend.template.main_template')
 @section('site_title')<title>User Register</title>@endsection
 @section('css')
-    <link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css')}}"
+    <link href="{{asset('backend_assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css')}}"
           rel="stylesheet"
           type="text/css"/>
     <style>
@@ -190,18 +190,18 @@
 
     @section('script')
             <!-- BEGIN PAGE LEVEL PLUGINS -->
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js')}}"
+    <script src="{{asset('backend_assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js')}}"
             type="text/javascript"></script>
 
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/pages/scripts/components-date-time-pickers.min.js')}}"
+    <script src="{{asset('pages/scripts/components-date-time-pickers.min.js')}}"
             type="text/javascript"></script>
     <!-- END PAGE LEVEL PLUGINS -->
 
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
+    <script src="{{asset('backend_assets/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
             type="text/javascript"></script>
-    <script src="{{url('resources/views/backend/users/validation.js')}}" type="text/javascript"></script>
+    <script src="{{url('backend-js/users/validation.js')}}" type="text/javascript"></script>
     <!-- END PAGE LEVEL PLUGINS -->
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js')}}"
+    <script src="{{asset('backend_assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js')}}"
             type="text/javascript"></script>
 
 @endsection

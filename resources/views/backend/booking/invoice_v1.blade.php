@@ -1,7 +1,7 @@
 @extends('backend.template.main_template')
 @section('site_title')<title>{{ $title ?? config('app.name') }}</title>@endsection
 @section('css')
-<link href="{{url(RESOURCES_BACK_ASSETS.'/pages/css/invoice.min.css')}}" rel="stylesheet" type="text/css" />
+<link href="asset('pagescss/invoice.min.css')}}" rel="stylesheet" type="text/css" />
 <style>
     body:before {
         content: '株式会社JPS';
@@ -175,8 +175,8 @@
                         </tr> --}}
                         @endif
                         <?php
-                        $waiting_on_site_date_time = \App\Libraries\Globallibrary::waitingOnSiteDateTime($bookingSel->id);                        
-                        $pax_met_date_time = \App\Libraries\Globallibrary::paxMetDateTime($bookingSel->id);                        
+                        $waiting_on_site_date_time = \App\Libraries\Globallibrary::waitingOnSiteDateTime($bookingSel->id);
+                        $pax_met_date_time = \App\Libraries\Globallibrary::paxMetDateTime($bookingSel->id);
                         $pick_up_date_time = $bookingSel->pick_up_date.' '.$bookingSel->pick_up_time;
                         ?>
                         @if(isset($bookingSel->driver_waiting_charge_amt) && $bookingSel->driver_waiting_charge_amt != 0)
@@ -251,7 +251,7 @@
                         </tr>
                         @endif
 
-                        
+
                         {{-- <tr>
                             <td><strong>On Location : </strong></td>
                             <td colspan=3 style="text-align:right; padding-right:10px;">Tolls Amount </td>
@@ -281,7 +281,7 @@
                                 <td colspan=2 style="background-color: darkgray;">PAX Met Date Time : {{ $pax_met_date_time }}</td>
                                 <td colspan=3>&nbsp;</td>
                             </tr>
-                            <?php                        
+                            <?php
                         $driver_waiting_time = \App\Libraries\Globallibrary::dateDiffShow($pick_up_date_time,$waiting_on_site_date_time);
                         ?>
                             <tr>
@@ -348,13 +348,13 @@
                                 <td>&nbsp;</td>
                                 <td style="background-color: darkgray;"><strong>Subtotal : </strong></td>
                                 <td style="background-color: darkgray;">&nbsp;{{CURRENCY_SYMBOL}}
-                                    {{ $bookingSel->admin_charge_amt + 
-                          //$bookingSel->supplier_charge_amt + 
-                          //$bookingSel->supplier_tolls_amt + 
-                          //$bookingSel->supplier_parking_amt + 
-                          $bookingSel->driver_waiting_charge_amt + 
+                                    {{ $bookingSel->admin_charge_amt +
+                          //$bookingSel->supplier_charge_amt +
+                          //$bookingSel->supplier_tolls_amt +
+                          //$bookingSel->supplier_parking_amt +
+                          $bookingSel->driver_waiting_charge_amt +
                           $bookingSel->driver_additional_amt +
-                          $bookingSel->driver_airport_transfer_charge + 
+                          $bookingSel->driver_airport_transfer_charge +
                           $bookingSel->driver_disposal_charge +
                           $bookingSel->driver_tolls_charge +
                           $bookingSel->driver_parking_charge +
@@ -381,13 +381,13 @@
                                 <td>&nbsp;</td>
                                 <td style="background-color: darkgray;"><strong>Total : </strong></td>
                                 <td style="background-color: darkgray;"><strong>&nbsp;{{CURRENCY_SYMBOL}}
-                                        {{ $bookingSel->admin_charge_amt + 
-                          //$bookingSel->supplier_charge_amt + 
-                          //$bookingSel->supplier_tolls_amt + 
-                          //$bookingSel->supplier_parking_amt + 
-                          $bookingSel->driver_waiting_charge_amt + 
-                          $bookingSel->driver_additional_amt + 
-                          $bookingSel->driver_airport_transfer_charge + 
+                                        {{ $bookingSel->admin_charge_amt +
+                          //$bookingSel->supplier_charge_amt +
+                          //$bookingSel->supplier_tolls_amt +
+                          //$bookingSel->supplier_parking_amt +
+                          $bookingSel->driver_waiting_charge_amt +
+                          $bookingSel->driver_additional_amt +
+                          $bookingSel->driver_airport_transfer_charge +
                           $bookingSel->driver_disposal_charge +
                           $bookingSel->driver_tolls_charge +
                           $bookingSel->driver_parking_charge +

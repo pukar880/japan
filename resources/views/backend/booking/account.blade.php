@@ -9,12 +9,12 @@ $globalObj = new Globallibrary();
 @section('site_title')<title>{{ $title ?? config('app.name') }}</title>@endsection
 @section('css')
         <!-- BEGIN PAGE LEVEL PLUGINS -->
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/datatables/datatables.min.css')}}" rel="stylesheet" type="text/css"/>
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css')}}" rel="stylesheet"
+<link href="{{asset('backend_assets/global/plugins/datatables/datatables.min.css')}}" rel="stylesheet" type="text/css"/>
+<link href="{{asset('backend_assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css')}}" rel="stylesheet"
       type="text/css"/>
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css')}}"
+<link href="{{asset('backend_assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css')}}"
       rel="stylesheet" type="text/css"/>
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css')}}"
+<link href="{{asset('backend_assets/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css')}}"
       rel="stylesheet" type="text/css"/>
 
 @include('backend.booking.datatable_custom_style')
@@ -428,15 +428,15 @@ $globalObj = new Globallibrary();
     @endsection
     @section('script')
             <!-- BEGIN PAGE LEVEL PLUGINS -->
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/scripts/datatable.js')}}" type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/datatables/datatables.min.js')}}" type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js')}}" type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js')}}" type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/pages/scripts/components-date-time-pickers.min.js')}}" type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js')}}" type="text/javascript"></script>
+    <script src="{{asset('backend_assets/global/scripts/datatable.js')}}" type="text/javascript"></script>
+    <script src="{{asset('backend_assets/global/plugins/datatables/datatables.min.js')}}" type="text/javascript"></script>
+    <script src="{{asset('backend_assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js')}}" type="text/javascript"></script>
+    <script src="{{asset('backend_assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js')}}" type="text/javascript"></script>
+    <script src="{{asset('pages/scripts/components-date-time-pickers.min.js')}}" type="text/javascript"></script>
+    <script src="{{asset('backend_assets/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js')}}" type="text/javascript"></script>
     <!-- END PAGE LEVEL PLUGINS -->
     <!-- BEGIN PAGE LEVEL SCRIPTS -->
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/pages/scripts/table-datatables-fixedheader.min.js')}}" type="text/javascript"></script>
+    <script src="{{asset('pages/scripts/table-datatables-fixedheader.min.js')}}" type="text/javascript"></script>
     <!-- END PAGE LEVEL SCRIPTS -->
     @include('backend.booking.table-datatables-managed-account-min-js')
     <script>

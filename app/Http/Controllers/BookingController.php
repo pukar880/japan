@@ -458,7 +458,7 @@ class BookingController extends Controller
                         $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
                         $super_admin_info = Globallibrary::getUserSel(1);
                         $admin_info = Globallibrary::getUserSel(2);
-                        self::sendEmailBookingRequest($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                        // self::sendEmailBookingRequest($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
                     }
                 }
 
@@ -557,13 +557,13 @@ class BookingController extends Controller
                         $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
                         $super_admin_info = Globallibrary::getUserSel(1);
                         $admin_info = Globallibrary::getUserSel(2);
-                        self::sendEmailBookingRequest($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                        // self::sendEmailBookingRequest($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
 
                         if(isset($bookingSel->supplier_id) && !empty($bookingSel->supplier_id)){
                             $supplier_email = Globallibrary::getUserSel($bookingSel->supplier_id)->email;
                             $clients_file_name_for_supplier = 'clients_admin_pending_status_for_supplier';
                             if(isset($supplier_email) && !empty($supplier_email)){
-                                self::sendEmailToSupplierBookingRequest($bookingSel, $additionalLocationList, $partner_info,$supplier_email, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_for_supplier, $subject);
+                                // self::sendEmailToSupplierBookingRequest($bookingSel, $additionalLocationList, $partner_info,$supplier_email, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_for_supplier, $subject);
                             }
                         }
 
@@ -578,13 +578,13 @@ class BookingController extends Controller
                         $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
                         $super_admin_info = Globallibrary::getUserSel(1);
                         $admin_info = Globallibrary::getUserSel(2);
-                        self::sendEmailBookingRequest($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                        // self::sendEmailBookingRequest($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
 
                         if(isset($bookingSel->supplier_id) && !empty($bookingSel->supplier_id)){
                                 $supplier_email = Globallibrary::getUserSel($bookingSel->supplier_id)->email;
                                 $clients_file_name_for_supplier = 'clients_admin_pending_status_for_supplier';
                                 if(isset($supplier_email) && !empty($supplier_email)){
-                                    self::sendEmailToSupplierBookingRequest($bookingSel, $additionalLocationList, $partner_info,$supplier_email, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_for_supplier, $subject);
+                                    // self::sendEmailToSupplierBookingRequest($bookingSel, $additionalLocationList, $partner_info,$supplier_email, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_for_supplier, $subject);
                                 }
                         }
                     }
@@ -719,8 +719,8 @@ class BookingController extends Controller
                     $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
                     $super_admin_info = Globallibrary::getUserSel(1);
                     $admin_info = Globallibrary::getUserSel(2);
-                    self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
-                    self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
+                    // self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                    // self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
                 }
                 if (isset($bookingSel) && $bookingSel->confirm_status == 'Cancel') {
                     $subject = 'Booking Cancel By Momento jP -'.$this->booking->bookingDetail($bookingSel->id)->booking_no;
@@ -732,8 +732,8 @@ class BookingController extends Controller
                     $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
                     $super_admin_info = Globallibrary::getUserSel(1);
                     $admin_info = Globallibrary::getUserSel(2);
-                    self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
-                    self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
+                    // self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                    // self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
                 }
             }
                 $request->session()->forget('partner_booking_no');
@@ -806,8 +806,8 @@ class BookingController extends Controller
                     // $bookingSel = $this->booking->bookingDetail($id);
                     $additionalLocationList = $this->booking->additionalLocationList($id);
                     $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
-                    self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
-                    self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
+                    // self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                    // self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
                 }
                 if (isset($bookingSel) && $bookingSel->confirm_status == 'Cancel') {
 
@@ -822,12 +822,12 @@ class BookingController extends Controller
                         $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
                         if(isset($bookingSel->supplier_id) && $bookingSel->supplier_id != 0 && $bookingSel->supplier_id != null){
                             $supplierInfo = Globallibrary::getUserSel($bookingSel->supplier_id);
-                            self::sendEmailConfirmStatusforSupplier($bookingSel, $additionalLocationList, $partner_info, $partner_info->email,$supplierInfo, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                            // self::sendEmailConfirmStatusforSupplier($bookingSel, $additionalLocationList, $partner_info, $partner_info->email,$supplierInfo, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
                         }
                         $super_admin_info = Globallibrary::getUserSel(1);
                         $admin_info = Globallibrary::getUserSel(2);
-                        self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
-                        self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
+                        // self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                        // self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
                     }
                     if (in_array(Auth::user()->role_id, [3])) {
                         $subject = 'Booking Cancel By Partner -'.$this->booking->bookingDetail($bookingSel->id)->booking_no;
@@ -839,10 +839,10 @@ class BookingController extends Controller
                         $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
                         if(isset($bookingSel->supplier_id) && $bookingSel->supplier_id != 0 && $bookingSel->supplier_id != null){
                             $supplierInfo = Globallibrary::getUserSel($bookingSel->supplier_id);
-                            self::sendEmailConfirmStatusforSupplier($bookingSel, $additionalLocationList, $partner_info, $partner_info->email,$supplierInfo, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                            // self::sendEmailConfirmStatusforSupplier($bookingSel, $additionalLocationList, $partner_info, $partner_info->email,$supplierInfo, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
                         }
-                        self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
-                        self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
+                        // self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                        // self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
                     }
                     if (in_array(Auth::user()->role_id, [5])) {
                         $subject = 'Booking Cancel By Supplier -'.$this->booking->bookingDetail($bookingSel->id)->booking_no;
@@ -854,12 +854,12 @@ class BookingController extends Controller
                         $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
                         if(isset($bookingSel->supplier_id) && $bookingSel->supplier_id != 0 && $bookingSel->supplier_id != null){
                             $supplierInfo = Globallibrary::getUserSel($bookingSel->supplier_id);
-                            self::sendEmailConfirmStatusforSupplier($bookingSel, $additionalLocationList, $partner_info, $partner_info->email,$supplierInfo, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                            // self::sendEmailConfirmStatusforSupplier($bookingSel, $additionalLocationList, $partner_info, $partner_info->email,$supplierInfo, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
                         }
                         $super_admin_info = Globallibrary::getUserSel(1);
                         $admin_info = Globallibrary::getUserSel(2);
-                        self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
-                        self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
+                        // self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                        // self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
                     }
 
 
@@ -909,7 +909,7 @@ class BookingController extends Controller
                     $partner_info = Globallibrary::getUserSel($preBookingSel->partner_id);
                     $super_admin_info = Globallibrary::getUserSel(1);
                     $admin_info = Globallibrary::getUserSel(2);
-                    self::sendEmailAdminAssignToSupplierCancel($preBookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $supplier_id, $clients_file_name, $subject);
+                    // self::sendEmailAdminAssignToSupplierCancel($preBookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $supplier_id, $clients_file_name, $subject);
                     Globallibrary::getFlashSessionMessage('success', '', 'Momento jP Canceled Supplier Successfully');
                     $this->booking->editAdminAssignToSupplier($datas, $id);
                 }
@@ -927,7 +927,7 @@ class BookingController extends Controller
                     $partner_info = Globallibrary::getUserSel($bookingPostSel->partner_id);
                     $super_admin_info = Globallibrary::getUserSel(1);
                     $admin_info = Globallibrary::getUserSel(2);
-                    self::sendEmailAdminAssignToSupplier($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $supplier_id, $clients_file_name, $subject);
+                    // self::sendEmailAdminAssignToSupplier($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $supplier_id, $clients_file_name, $subject);
                     Globallibrary::getFlashSessionMessage('success', '', 'Momento jP Assigned to Supplier Successfully');
                 }
             }
@@ -2093,12 +2093,12 @@ class BookingController extends Controller
                                         'driver_tax'=>$driver_tax);
         if (isset($this->login_role_id) && in_array($this->login_role_id, [1, 2, 8])) {
             if ($bookingSel->confirm_status = 'Yes' && ($bookingSel->payment_invoice_status == 0)) {
-                self::sendEmailInvoiceAmountSenttoPartnerByAdmin($bookingSel->id, $partner_info,$super_admin_info, $partner_info->email, $bookingSel->admin_charge_amt,$driver_charges, $clients_file_name, $subject);
+                // self::sendEmailInvoiceAmountSenttoPartnerByAdmin($bookingSel->id, $partner_info,$super_admin_info, $partner_info->email, $bookingSel->admin_charge_amt,$driver_charges, $clients_file_name, $subject);
                 $this->booking->invoiceSend($booking_id);
                 Globallibrary::getFlashSessionMessage('success', '', 'Invoice Sent successfully');
                 return redirect(ADMIN . '/booking/invoiced');
             } elseif ($bookingSel->confirm_status = 'Yes' && ($bookingSel->payment_invoice_status == 1)) {
-                self::sendEmailInvoiceAmountSenttoPartnerByAdmin($bookingSel->id, $partner_info,$super_admin_info, $partner_info->email, $bookingSel->admin_charge_amt,$driver_charges, $clients_file_name, $subject);
+                // self::sendEmailInvoiceAmountSenttoPartnerByAdmin($bookingSel->id, $partner_info,$super_admin_info, $partner_info->email, $bookingSel->admin_charge_amt,$driver_charges, $clients_file_name, $subject);
                 $this->booking->invoiceSend($booking_id);
                 Globallibrary::getFlashSessionMessage('error', '', 'Invoice Already Sent but again sent successfully');
                 return redirect(ADMIN . '/booking/invoiced');
@@ -2292,8 +2292,8 @@ class BookingController extends Controller
                 $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
                 $super_admin_info = Globallibrary::getUserSel(1);
                 $admin_info = Globallibrary::getUserSel(2);
-                self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
-                self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
+                // self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                // self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
                 return redirect(ADMIN . '/booking/confirm');
             }
             if (isset($datas['confirm_status']) && $datas['confirm_status'] == 'No') {
@@ -2306,8 +2306,8 @@ class BookingController extends Controller
                 $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
                 $super_admin_info = Globallibrary::getUserSel(1);
                 $admin_info = Globallibrary::getUserSel(2);
-                self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
-                self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
+                // self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+                // self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
                 return redirect(ADMIN . '/booking/pending');
             }
             if (isset($datas['confirm_status']) && $datas['confirm_status'] == 'Cancel') {
@@ -2320,8 +2320,8 @@ class BookingController extends Controller
                 $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
                 $super_admin_info = Globallibrary::getUserSel(1);
                 $admin_info = Globallibrary::getUserSel(2);
-                self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
-               // self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
+                // self::sendEmailConfirmStatus($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name, $subject);
+               // // self::sendEmailConfirmStatusCheck($bookingSel, $additionalLocationList, $partner_info, $partner_info->email, $super_admin_info->email, $admin_info->email, $confirm_status, $clients_file_name_check, $subject);
                 return redirect(ADMIN . '/booking/cancel');
             }
             Globallibrary::getFlashSessionMessage('success', '', 'Updated successfully');
@@ -2446,7 +2446,7 @@ class BookingController extends Controller
                 $partner_info = Globallibrary::getUserSel($preBookingSel->partner_id);
                 $super_admin_info = Globallibrary::getUserSel(1);
                 $admin_info = Globallibrary::getUserSel(2);
-                self::sendEmailAdminAssignToSupplierCancel($preBookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $supplier_id, $clients_file_name, $subject);
+                // self::sendEmailAdminAssignToSupplierCancel($preBookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $supplier_id, $clients_file_name, $subject);
                 Globallibrary::getFlashSessionMessage('success', '', 'Momento jP Cancelled to Supplier Successfully');
             }
             $this->booking->editAdminAssignToSupplier($datas, $id);
@@ -2460,7 +2460,7 @@ class BookingController extends Controller
                 $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
                 $super_admin_info = Globallibrary::getUserSel(1);
                 $admin_info = Globallibrary::getUserSel(2);
-                self::sendEmailAdminAssignToSupplier($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $supplier_id, $clients_file_name, $subject);
+                // self::sendEmailAdminAssignToSupplier($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $supplier_id, $clients_file_name, $subject);
                 Globallibrary::getFlashSessionMessage('success', '', 'Momento jP Assign to Supplier Successfully');
             }
             return redirect(ADMIN . '/booking/pending');
@@ -2629,7 +2629,7 @@ class BookingController extends Controller
                     // $partner_info_cancel = Globallibrary::getUserSel($preBookingSel->partner_id);
                     // $super_admin_info_cancel = Globallibrary::getUserSel(1);
                     // $admin_info_cancel = Globallibrary::getUserSel(2);
-                    //    self::sendEmailAdminAssignToDriver($preBookingSel,$preAdditionalLocationList,$partner_info_cancel,$supplier_info_cancel->email,$partner_info_cancel->email,$super_admin_info_cancel->email,$admin_info_cancel->email,$driver_info_cancel,$supplier_id_cancel,$clients_file_name_cancel,$subject_cancel);
+                    //    // self::sendEmailAdminAssignToDriver($preBookingSel,$preAdditionalLocationList,$partner_info_cancel,$supplier_info_cancel->email,$partner_info_cancel->email,$super_admin_info_cancel->email,$admin_info_cancel->email,$driver_info_cancel,$supplier_id_cancel,$clients_file_name_cancel,$subject_cancel);
 
                     $this->booking->editAdminAssignToDriver($datas, $id);
                     if(isset($datas['email_description']) && !empty($datas['email_description'])){
@@ -2646,9 +2646,9 @@ class BookingController extends Controller
                     $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
                     $super_admin_info = Globallibrary::getUserSel(1);
                     $admin_info = Globallibrary::getUserSel(2);
-                    self::sendEmailAdminAssignToDriverCCPartner($bookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name_cc_partner, $subject);
+                    // self::sendEmailAdminAssignToDriverCCPartner($bookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name_cc_partner, $subject);
                     if(isset($driver_info->email) && !empty($driver_info->email)) {
-                    self::sendEmailAdminAssignToDriver($bookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name, $subject);
+                    // self::sendEmailAdminAssignToDriver($bookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name, $subject);
                     $subject_sms = 'Momento jP Assign to Chauffeur SMS';
                     $clients_file_name_sms = 'clients_admin_assign_to_driver_sms';
                     self::sendSmsAdminAssignToDriver($bookingSel,$preAdditionalLocationList,$partner_info,$supplier_info->email,$partner_info->email,$super_admin_info->email,$admin_info->email,$driver_info,$supplier_id,$clients_file_name_sms,$subject_sms);
@@ -2681,9 +2681,9 @@ class BookingController extends Controller
                     $admin_info = Globallibrary::getUserSel(2);
 
                     $clients_file_name_cc_partner = 'clients_admin_assign_to_driver_cc_partner';
-                    self::sendEmailAdminAssignToDriverCCPartner($bookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name_cc_partner, $subject);
+                    // self::sendEmailAdminAssignToDriverCCPartner($bookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name_cc_partner, $subject);
                     if(isset($driver_info->email) && !empty($driver_info->email)) {
-                    self::sendEmailAdminAssignToDriver($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name, $subject);
+                    // self::sendEmailAdminAssignToDriver($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name, $subject);
 
                     $subject_sms = 'Momento jP Assign to Chauffeur SMS';
                     $clients_file_name_sms = 'clients_admin_assign_to_driver_sms';
@@ -2828,7 +2828,7 @@ class BookingController extends Controller
 
 
                     if(isset($driver_info_cancel->email) && !empty($driver_info_cancel->email)) {
-                    self::sendEmailSupplierAssignToDriver($preBookingSel, $preAdditionalLocationList, $partner_info_cancel, $supplier_info_cancel->email, $partner_info_cancel->email, $super_admin_info_cancel->email, $admin_info_cancel->email, $driver_info_cancel, $supplier_id_cancel, $clients_file_name_cancel, $subject_cancel);
+                    // self::sendEmailSupplierAssignToDriver($preBookingSel, $preAdditionalLocationList, $partner_info_cancel, $supplier_info_cancel->email, $partner_info_cancel->email, $super_admin_info_cancel->email, $admin_info_cancel->email, $driver_info_cancel, $supplier_id_cancel, $clients_file_name_cancel, $subject_cancel);
                     }
                     $this->booking->editSupplierAssignToDriver($datas, $id);
                     if(isset($datas['email_description']) && !empty($datas['email_description'])){
@@ -2845,9 +2845,9 @@ class BookingController extends Controller
                     $admin_info = Globallibrary::getUserSel(2);
 
                     $clients_file_name_cc_partner = 'clients_admin_assign_to_driver_cc_partner';
-                    self::sendEmailAdminAssignToDriverCCPartner($bookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name_cc_partner, $subject);
+                    // self::sendEmailAdminAssignToDriverCCPartner($bookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name_cc_partner, $subject);
                     if(isset($driver_info->email) && !empty($driver_info->email)) {
-                    self::sendEmailSupplierAssignToDriver($bookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name, $subject);
+                    // self::sendEmailSupplierAssignToDriver($bookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name, $subject);
                     }
                     $subject_sms = 'Supplier Assign to Chauffeur SMS';
                     $clients_file_name_sms = 'clients_supplier_assign_to_driver_sms';
@@ -2881,9 +2881,9 @@ class BookingController extends Controller
                     $super_admin_info = Globallibrary::getUserSel(1);
                     $admin_info = Globallibrary::getUserSel(2);
                     $clients_file_name_cc_partner = 'clients_admin_assign_to_driver_cc_partner';
-                    self::sendEmailAdminAssignToDriverCCPartner($bookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name_cc_partner, $subject);
+                    // self::sendEmailAdminAssignToDriverCCPartner($bookingSel, $preAdditionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name_cc_partner, $subject);
                     if(isset($driver_info->email) && !empty($driver_info->email)) {
-                    self::sendEmailSupplierAssignToDriver($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name, $subject);
+                    // self::sendEmailSupplierAssignToDriver($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $supplier_id, $clients_file_name, $subject);
                     }
                     $subject_sms = 'Supplier Assign to Chauffeur SMS';
                     $clients_file_name_sms = 'clients_supplier_assign_to_driver_sms';
@@ -3041,7 +3041,7 @@ class BookingController extends Controller
                     $admin_info = Globallibrary::getUserSel(2);
                     $loginRoleSel = Globallibrary::getuserrole(Auth::user()->id);
                     if($datas['driver_process_status_id'] == 2){
-                        self::sendEmailDriverDispatchByAdmin($datas,$loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
+                        // self::sendEmailDriverDispatchByAdmin($datas,$loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
                     }
                     if($datas['driver_process_status_id'] > 2){
                         $datas['user_id'] = $bookingSel->driver_id;
@@ -3066,7 +3066,7 @@ class BookingController extends Controller
                         $current_id = $this->booking->saveDriverLocationTrack($datas);
                         $this->booking->saveDriverStatusTrack($datas);
                         $bookingDriverLocationTrackList = $this->booking->bookingDriverLocationTrackDetailList($id);
-                        self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
+                        // self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
 
                     }
 
@@ -3110,7 +3110,7 @@ class BookingController extends Controller
                     $loginRoleSel = Globallibrary::getuserrole(Auth::user()->id);
 
                     if($datas['driver_process_status_id'] == 2){
-                        self::sendEmailDriverDispatchBySupplier($loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
+                        // self::sendEmailDriverDispatchBySupplier($loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
                     }
 
                     // if($datas['driver_process_status_id'] > 2){
@@ -3119,7 +3119,7 @@ class BookingController extends Controller
                         // $datas['ip_address'] = $this->ip_address;
                     //     $current_id = $this->booking->saveDriverLocationTrack($datas);
                     //     $bookingDriverLocationTrackList = $this->booking->bookingDriverLocationTrackDetailList($id);
-                    //     self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
+                    //     // self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
                     // }
 
                     Globallibrary::getFlashSessionMessage('success', '', 'Chauffeur Dispatch successfully');
@@ -3171,11 +3171,11 @@ class BookingController extends Controller
                     $admin_info = Globallibrary::getUserSel(2);
                     $driverMessageSel = $this->booking->driverMessageSel($driver_info->id, $id, $driverProcessStatusSel->id);
                     // if($datas['driver_process_status_id'] != 8){
-                    //     self::sendEmail($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel);
+                    //     // self::sendEmail($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel);
                     // }
                     if($datas['driver_process_status_id'] > 2){
                         $bookingDriverLocationTrackList = $this->booking->bookingDriverLocationTrackDetailList($id);
-                        self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel,$bookingDriverLocationTrackList);
+                        // self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel,$bookingDriverLocationTrackList);
                     }
 
                     Globallibrary::getFlashSessionMessage('success', '', 'Updated successfully');
@@ -3281,7 +3281,7 @@ class BookingController extends Controller
                     $admin_info = Globallibrary::getUserSel(2);
                     $loginRoleSel = Globallibrary::getuserrole(Auth::user()->id);
                     if($datas['driver_process_status_id'] == 2){
-                        self::sendEmailDriverDispatchByAdmin($datas,$loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
+                        // self::sendEmailDriverDispatchByAdmin($datas,$loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
                     }
                     if($datas['driver_process_status_id'] > 2){
                         $datas['user_id'] = $bookingSel->driver_id;
@@ -3289,7 +3289,7 @@ class BookingController extends Controller
                         $datas['ip_address'] = $this->ip_address;
                         $current_id = $this->booking->saveDriverLocationTrack($datas);
                         $bookingDriverLocationTrackList = $this->booking->bookingDriverLocationTrackDetailList($id);
-                        self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
+                        // self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
                     }
 
                     Globallibrary::getFlashSessionMessage('success', '', 'Updated successfully');
@@ -3332,7 +3332,7 @@ class BookingController extends Controller
                     $loginRoleSel = Globallibrary::getuserrole(Auth::user()->id);
 
                     if($datas['driver_process_status_id'] == 2){
-                        self::sendEmailDriverDispatchBySupplier($loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
+                        // self::sendEmailDriverDispatchBySupplier($loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
                     }
 
                     // if($datas['driver_process_status_id'] > 2){
@@ -3341,7 +3341,7 @@ class BookingController extends Controller
                         // $datas['ip_address'] = $this->ip_address;
                     //     $current_id = $this->booking->saveDriverLocationTrack($datas);
                     //     $bookingDriverLocationTrackList = $this->booking->bookingDriverLocationTrackDetailList($id);
-                    //     self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
+                    //     // self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
                     // }
 
                     Globallibrary::getFlashSessionMessage('success', '', 'Chauffeur Dispatch successfully');
@@ -3393,11 +3393,11 @@ class BookingController extends Controller
                     $admin_info = Globallibrary::getUserSel(2);
                     $driverMessageSel = $this->booking->driverMessageSel($driver_info->id, $id, $driverProcessStatusSel->id);
                     // if($datas['driver_process_status_id'] != 8){
-                    //     self::sendEmail($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel);
+                    //     // self::sendEmail($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel);
                     // }
                     if($datas['driver_process_status_id'] > 2){
                         $bookingDriverLocationTrackList = $this->booking->bookingDriverLocationTrackDetailList($id);
-                        self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel,$bookingDriverLocationTrackList);
+                        // self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel,$bookingDriverLocationTrackList);
                     }
 
                     Globallibrary::getFlashSessionMessage('success', '', 'Updated successfully');
@@ -3512,7 +3512,7 @@ class BookingController extends Controller
                     $loginRoleSel = Globallibrary::getuserrole(Auth::user()->id);
 
                     if($datas['driver_process_status_id'] == 2){
-                        self::sendEmailDriverDispatchByAdmin($datas,$loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
+                        // self::sendEmailDriverDispatchByAdmin($datas,$loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
                     }
                     if($datas['driver_process_status_id'] > 2){
                         $datas['user_id'] = $bookingSel->driver_id;
@@ -3520,7 +3520,7 @@ class BookingController extends Controller
                         $datas['ip_address'] = $this->ip_address;
                         $current_id = $this->booking->saveDriverLocationTrack($datas);
                         $bookingDriverLocationTrackList = $this->booking->bookingDriverLocationTrackDetailList($id);
-                        self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
+                        // self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
                     }
 
                     Globallibrary::getFlashSessionMessage('success', '', 'Updated successfully');
@@ -3562,7 +3562,7 @@ class BookingController extends Controller
                     $loginRoleSel = Globallibrary::getuserrole(Auth::user()->id);
 
                     if($datas['driver_process_status_id'] == 2){
-                        self::sendEmailDriverDispatchBySupplier($loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
+                        // self::sendEmailDriverDispatchBySupplier($loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
                     }
                     // if($datas['driver_process_status_id'] > 2){
                         // $datas['user_id'] = $bookingSel->driver_id;
@@ -3570,7 +3570,7 @@ class BookingController extends Controller
                         // $datas['ip_address'] = $this->ip_address;
                     //     $current_id = $this->booking->saveDriverLocationTrack($datas);
                     //     $bookingDriverLocationTrackList = $this->booking->bookingDriverLocationTrackDetailList($id);
-                    //     self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
+                    //     // self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
                     // }
                     Globallibrary::getFlashSessionMessage('success', '', 'Chauffeur Dispatch successfully');
                     return redirect(ADMIN . '/booking/driver_dispatch');
@@ -3622,11 +3622,11 @@ class BookingController extends Controller
                     $driverMessageSel = $this->booking->driverMessageSel($driver_info->id, $id, $driverProcessStatusSel->id);
 
                     // if($datas['driver_process_status_id'] != 8){
-                    //     self::sendEmail($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel);
+                    //     // self::sendEmail($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel);
                     // }
                     if($datas['driver_process_status_id'] > 2){
                         $bookingDriverLocationTrackList = $this->booking->bookingDriverLocationTrackDetailList($id);
-                        self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel,$bookingDriverLocationTrackList);
+                        // self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel,$bookingDriverLocationTrackList);
                     }
                     Globallibrary::getFlashSessionMessage('success','','Updated successfully');
                     if ($datas['driver_process_status_id'] == 1) {
@@ -3719,7 +3719,7 @@ class BookingController extends Controller
                     $loginRoleSel = Globallibrary::getuserrole(Auth::user()->id);
 
                     if($datas['driver_process_status_id'] == 2){
-                        self::sendEmailDriverDispatchByAdmin($datas,$loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
+                        // self::sendEmailDriverDispatchByAdmin($datas,$loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
                     }
                     if($datas['driver_process_status_id'] > 2){
                         $datas['user_id'] = $bookingSel->driver_id;
@@ -3727,7 +3727,7 @@ class BookingController extends Controller
                         $datas['ip_address'] = $this->ip_address;
                         $current_id = $this->booking->saveDriverLocationTrack($datas);
                         $bookingDriverLocationTrackList = $this->booking->bookingDriverLocationTrackDetailList($id);
-                        self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
+                        // self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
                     }
                     Globallibrary::getFlashSessionMessage('success','','Updated successfully');
                     if ($datas['driver_process_status_id'] == 1) {
@@ -3771,7 +3771,7 @@ class BookingController extends Controller
                     $loginRoleSel = Globallibrary::getuserrole(Auth::user()->id);
 
                     if($datas['driver_process_status_id'] == 2){
-                        self::sendEmailDriverDispatchBySupplier($loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
+                        // self::sendEmailDriverDispatchBySupplier($loginRoleSel, $additionalLocationList, $partner_info, $bookingSel, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject);
                     }
                     // if($datas['driver_process_status_id'] > 2){
                         // $datas['user_id'] = $bookingSel->driver_id;
@@ -3779,7 +3779,7 @@ class BookingController extends Controller
                         // $datas['ip_address'] = $this->ip_address;
                     //     $current_id = $this->booking->saveDriverLocationTrack($datas);
                     //     $bookingDriverLocationTrackList = $this->booking->bookingDriverLocationTrackDetailList($id);
-                    //     self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
+                    //     // self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject,'',$bookingDriverLocationTrackList);
                     // }
 
                     Globallibrary::getFlashSessionMessage('success', '', 'Chauffeur Dispatch successfully');
@@ -3836,11 +3836,11 @@ class BookingController extends Controller
                     $driverMessageSel = $this->booking->driverMessageSel($driver_info->id, $id, $driverProcessStatusSel->id);
 
                     // if($datas['driver_process_status_id'] != 8){
-                    //     self::sendEmail($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel);
+                    //     // self::sendEmail($bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel);
                     // }
                     if($datas['driver_process_status_id'] > 2){
                         $bookingDriverLocationTrackList = $this->booking->bookingDriverLocationTrackDetailList($id);
-                        self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel,$bookingDriverLocationTrackList);
+                        // self::sendEmailCompletedJourney($datas,$bookingSel, $additionalLocationList, $partner_info, $supplier_info->email, $partner_info->email, $super_admin_info->email, $admin_info->email, $driver_info, $driverProcessStatusSel->title, $clients_file_name, $subject, $driverMessageSel,$bookingDriverLocationTrackList);
                     }
 
                     Globallibrary::getFlashSessionMessage('success', '', 'Updated successfully');
@@ -3948,7 +3948,7 @@ class BookingController extends Controller
             'driver_other_charge'=>$driver_other_charge,
             'driver_tax_title'=>$driver_tax_title,
             'driver_tax'=>$driver_tax);
-        self::sendEmailSupplierChargeToAdmin($request->id, $partner_info, $admin_info->email,$request->supplier_charge_amt,$supplier_tolls_amt,$supplier_parking_amt,$driver_charges,$clients_file_name, $subject);
+        // self::sendEmailSupplierChargeToAdmin($request->id, $partner_info, $admin_info->email,$request->supplier_charge_amt,$supplier_tolls_amt,$supplier_parking_amt,$driver_charges,$clients_file_name, $subject);
         return $this->booking->updateSupplierChargeAmount($request->id, $request->admin_ids,$request->supplier_charge_amt,$supplier_tolls_amt,$supplier_parking_amt,$driver_charges);
     }
 
@@ -4042,29 +4042,29 @@ class BookingController extends Controller
         $super_admin_info = Globallibrary::getUserSel(1);
         $admin_info = Globallibrary::getUserSel($request->admin_ids);
 
-        self::sendEmailDriverChargeToSupplier($request->id, $partner_info, $admin_info->email, $supplier_info,
-            $request->driver_waiting_charge_amt_title,
-            $request->driver_waiting_charge_amt,
-            $request->driver_additional_amt_title,
-            $request->driver_additional_amt,
-            $request->driver_airport_transfer_charge_title,
-            $request->driver_airport_transfer_charge,
-            $request->driver_disposal_charge_title,
-            $request->driver_disposal_charge,
-            $request->driver_tolls_charge_title,
-            $request->driver_tolls_charge,
-            $request->driver_parking_charge_title,
-            $request->driver_parking_charge,
-            $request->driver_late_night_surcharge_title,
-            $request->driver_late_night_surcharge,
-            $request->driver_early_morning_surcharge_title,
-            $request->driver_early_morning_surcharge,
-            $request->driver_other_charge_title,
-            $request->driver_other_charge,
-            $request->driver_tax_title,
-            $request->driver_tax,
-            $clients_file_name, $subject
-        );
+        // self::sendEmailDriverChargeToSupplier($request->id, $partner_info, $admin_info->email, $supplier_info,
+        //     $request->driver_waiting_charge_amt_title,
+        //     $request->driver_waiting_charge_amt,
+        //     $request->driver_additional_amt_title,
+        //     $request->driver_additional_amt,
+        //     $request->driver_airport_transfer_charge_title,
+        //     $request->driver_airport_transfer_charge,
+        //     $request->driver_disposal_charge_title,
+        //     $request->driver_disposal_charge,
+        //     $request->driver_tolls_charge_title,
+        //     $request->driver_tolls_charge,
+        //     $request->driver_parking_charge_title,
+        //     $request->driver_parking_charge,
+        //     $request->driver_late_night_surcharge_title,
+        //     $request->driver_late_night_surcharge,
+        //     $request->driver_early_morning_surcharge_title,
+        //     $request->driver_early_morning_surcharge,
+        //     $request->driver_other_charge_title,
+        //     $request->driver_other_charge,
+        //     $request->driver_tax_title,
+        //     $request->driver_tax,
+        //     $clients_file_name, $subject
+        // );
 
         return $this->booking->updateDriverChargeAmount($request->id, $request->admin_ids,
             $request->driver_waiting_charge_amt_title,
@@ -4185,7 +4185,7 @@ class BookingController extends Controller
                                 'driver_tax_title'=>$driver_tax_title,
                                 'driver_tax'=>$driver_tax);
 
-        // self::sendEmailAdminChargeToPartner($request->id, $partner_info, $partner_info->email, $request->admin_charge_amt,$driver_charges, $clients_file_name, $subject);
+        // // self::sendEmailAdminChargeToPartner($request->id, $partner_info, $partner_info->email, $request->admin_charge_amt,$driver_charges, $clients_file_name, $subject);
 
         return $this->booking->updateAdminChargeAmount($request->id, $request->admin_ids, $request->partner_ids, $request->admin_charge_amt,$driver_charges);
     }
@@ -4243,7 +4243,7 @@ class BookingController extends Controller
         $partner_info = Globallibrary::getUserSel($bookingSel->partner_id);
         $super_admin_info = Globallibrary::getUserSel(1);
         $admin_info = Globallibrary::getUserSel($request->admin_ids);
-        self::sendEmailPaymentStatusUpdate($request->id, $partner_info, $partner_info->email, $request->payment_status_check, $clients_file_name, $subject);
+        // self::sendEmailPaymentStatusUpdate($request->id, $partner_info, $partner_info->email, $request->payment_status_check, $clients_file_name, $subject);
 
         return $this->booking->updateAdminPaymentStatus($request->id, $request->admin_ids, $request->partner_ids, $request->payment_status_check);
     }

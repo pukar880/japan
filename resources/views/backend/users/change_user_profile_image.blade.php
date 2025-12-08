@@ -1,7 +1,7 @@
 @extends('backend.template.main_template')
 @section('site_title')<title>{{ $title ?? config('app.name') }}</title>@endsection
 @section('css')
-    <link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css')}}"
+    <link href="{{asset('backend_assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css')}}"
           rel="stylesheet"
           type="text/css"/>
     <style>
@@ -96,9 +96,9 @@
 @endsection
 
 @section('script')
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js')}}"
+    <script src="{{asset('backend_assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js')}}"
             type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
+    <script src="{{asset('backend_assets/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
             type="text/javascript"></script>
 
     <script>

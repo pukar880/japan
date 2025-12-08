@@ -40,22 +40,22 @@ $("#confirmStatus")
                 if (response == "Yes") {
                     $("#status_place_" + id).replaceWith(
                         '<span id="status_place_' +
-                            id +
-                            '"><a class="stat font-green" href="#confirmStatus" data-status="No" data-ids="' +
-                            id +
-                            '" data-user="' +
-                            hidden_title +
-                            '" data-rel="status" data-toggle="modal" data-title="Status" data-message="Are you sure you want to change status for this Booking ?"><span class="label label-sm label-success">Confirm</span></a></span>'
+                        id +
+                        '"><a class="stat font-green" href="#confirmStatus" data-status="No" data-ids="' +
+                        id +
+                        '" data-user="' +
+                        hidden_title +
+                        '" data-rel="status" data-toggle="modal" data-title="Status" data-message="Are you sure you want to change status for this Booking ?"><span class="label label-sm label-success">Confirm</span></a></span>'
                     );
                 } else {
                     $("#status_place_" + id).replaceWith(
                         '<span id="status_place_' +
-                            id +
-                            '"><a class="stat font-red-thunderbird" href="#confirmStatus" data-status="Yes" data-ids="' +
-                            id +
-                            '" data-user="' +
-                            hidden_title +
-                            '" data-rel="status" data-toggle="modal" data-title="Status" data-message="Are you sure you want to change status for this Booking ?"><span class="label label-sm label-danger">Pending</span></a></span>'
+                        id +
+                        '"><a class="stat font-red-thunderbird" href="#confirmStatus" data-status="Yes" data-ids="' +
+                        id +
+                        '" data-user="' +
+                        hidden_title +
+                        '" data-rel="status" data-toggle="modal" data-title="Status" data-message="Are you sure you want to change status for this Booking ?"><span class="label label-sm label-danger">Pending</span></a></span>'
                     );
                 }
                 toastr.success(
@@ -154,7 +154,7 @@ $("#confirmAddChargetoAdmin")
             $.ajax({
                 type: "POST",
                 url: js_base_url + "/booking/supplier_charge_amount_update",
-                headers: {"X-CSRF-Token": $('meta[name="csrf-token"]').attr("content"),},
+                headers: { "X-CSRF-Token": $('meta[name="csrf-token"]').attr("content"), },
                 data:
                     "id=" +
                     id +
@@ -558,19 +558,19 @@ $("#confirmAddPickupLocation")
                             .removeAttr("selected");
                         $("#pick_up_location_id optgroup").append(
                             '<option value="' +
-                                current_id +
-                                '" selected="">' +
-                                location_name +
-                                "</option>"
+                            current_id +
+                            '" selected="">' +
+                            location_name +
+                            "</option>"
                         );
                         $(
                             "#pickup_location_multi_select .select2-selection__rendered"
                         ).replaceWith(
                             '<li class="select2-selection__choice" title="' +
-                                location_name +
-                                '">' +
-                                location_name +
-                                "</li>"
+                            location_name +
+                            '">' +
+                            location_name +
+                            "</li>"
                         );
                         $(
                             "#pickup_location_multi_select .select2-search--inline"
@@ -623,19 +623,19 @@ $("#confirmAddDropoffLocation")
                             .removeAttr("selected");
                         $("#drop_off_location_id optgroup").append(
                             '<option value="' +
-                                current_id +
-                                '" selected="">' +
-                                location_name +
-                                "</option>"
+                            current_id +
+                            '" selected="">' +
+                            location_name +
+                            "</option>"
                         );
                         $(
                             "#drop_off_location_multi_select .select2-selection__rendered"
                         ).replaceWith(
                             '<li class="select2-selection__choice" title="' +
-                                location_name +
-                                '">' +
-                                location_name +
-                                "</li>"
+                            location_name +
+                            '">' +
+                            location_name +
+                            "</li>"
                         );
                         $(
                             "#drop_off_location_multi_select .select2-search--inline"

@@ -8,9 +8,9 @@ $vehicleTypeObj = new Vehicle_type();
 @extends('backend.template.main_template')
 @section('site_title')<title>{{ $title ?? config('app.name') }}</title>@endsection
 @section('css')
-<link rel="stylesheet" href="{{url(RESOURCES_GLOBAL_ASSETS.'/css/jquery.fancybox.min.css')}}" rel="stylesheet" type="text/css"/>
-<script src="{{url(RESOURCES_GLOBAL_ASSETS.'/js/jquery.fancybox.min.js')}}" type="text/javascript"></script>
-<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/ckeditor/ckeditor.js')}}" type="text/javascript"></script>
+    <link rel="stylesheet" href="{{ asset('global_assets/css/jquery.fancybox.min.css') }}" rel="stylesheet" type="text/css" />
+    <script src="{{ asset('global_assets/js/jquery.fancybox.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('backend_assets/global/plugins/ckeditor/ckeditor.js') }}" type="text/javascript"></script>
 @endsection
 @section('content')
 
@@ -92,7 +92,7 @@ $vehicleTypeObj = new Vehicle_type();
                                     {
                                         $dispatch_time_status_check = '';
                                         $datetimeDiffText = $datetimeDiff.' hour left';
-                                    }                                                                        
+                                    }
                                     elseif(in_array($login_role_id,[4]) && $val->pick_up_date_time >= $previous_date && $val->confirm_status == 'Yes' && $val->driver_id !='' && $val->driver_id !=null && !in_array($val->driver_process_status_id,[1,8]))
                                     {
                                         $dispatch_time_status_check = '';
@@ -589,7 +589,7 @@ $vehicleTypeObj = new Vehicle_type();
                 },
                 data: "driver_id=" + driver_id + "&driver_process_status_id=" + driver_process_status_id + "&booking_id=" + booking_id,
                 success: function (response) {
-                    toastr.success('Change Status Successfully.', '', positionsClass);                    
+                    toastr.success('Change Status Successfully.', '', positionsClass);
                     location.reload();
                 }
             });

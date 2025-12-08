@@ -10,23 +10,23 @@ $driver_process_status = \App\Libraries\Globallibrary::driverProcessStatusList()
 $locations = \App\Libraries\Globallibrary::locationList();
 
 ?>
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-multi-select/css/multi-select.css')}}"
+<link href="{{asset('backend_assets/global/plugins/jquery-multi-select/css/multi-select.css')}}"
 rel="stylesheet" type="text/css"/>
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/select2/css/select2.min.css')}}" rel="stylesheet"
+<link href="{{asset('backend_assets/global/plugins/select2/css/select2.min.css')}}" rel="stylesheet"
 type="text/css">
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/select2/css/select2-bootstrap.min.css')}}" rel="stylesheet"
+<link href="{{asset('backend_assets/global/plugins/select2/css/select2-bootstrap.min.css')}}" rel="stylesheet"
 type="text/css">
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-touchspin/bootstrap.touchspin.css')}}"
+<link href="{{asset('backend_assets/global/plugins/bootstrap-touchspin/bootstrap.touchspin.css')}}"
 rel="stylesheet" type="text/css"/>
 
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css')}}" rel="stylesheet" type="text/css" />
+<link href="{{asset('backend_assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css')}}" rel="stylesheet" type="text/css" />
 
 
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css')}}"
+<link href="{{asset('backend_assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css')}}"
 rel="stylesheet" type="text/css"/>
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css')}}"
+<link href="{{asset('backend_assets/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css')}}"
 rel="stylesheet" type="text/css"/>
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/css/plugins.min.css')}}" rel="stylesheet" type="text/css"/>
+<link href="{{asset('backend_assets/global/css/plugins.min.css')}}" rel="stylesheet" type="text/css"/>
 <div class="table" style="margin: 20px 0;">
     <div style="width: 100%; border:1px solid #eeeeee;">
         <p style="padding: 5px;"><strong>Booking ID : </strong> {{ $bookingSel->id ?? '' }}</p>
@@ -266,17 +266,17 @@ rel="stylesheet" type="text/css"/>
 </div>
 
 
-<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-validation/js/jquery.validate.min.js')}}" type="text/javascript"></script>
-<script src="{{url('resources/views/backend/booking/validation.js')}}" type="text/javascript"></script>
-<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/select2/js/select2.full.min.js')}}"
+<script src="{{asset('backend_assets/global/plugins/jquery-validation/js/jquery.validate.min.js')}}" type="text/javascript"></script>
+<script src="{{url('backend-js/booking/validation.js')}}" type="text/javascript"></script>
+<script src="{{asset('backend_assets/global/plugins/select2/js/select2.full.min.js')}}"
         type="text/javascript"></script>
 
-<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-touchspin/bootstrap.touchspin.js')}}"
+<script src="{{asset('backend_assets/global/plugins/bootstrap-touchspin/bootstrap.touchspin.js')}}"
         type="text/javascript"></script>
-<script src="{{url('resources/views/backend/booking/components-bootstrap-touchspin.js')}}" type="text/javascript"></script>
+<script src="{{url('backend-js/booking/components-bootstrap-touchspin.js')}}" type="text/javascript"></script>
 
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js')}}" type="text/javascript"></script>
-<script src="{{url('resources/views/backend/booking/bootstrap-switch.js')}}" type="text/javascript"></script>
+    <script src="{{asset('backend_assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js')}}" type="text/javascript"></script>
+<script src="{{url('backend-js/booking/bootstrap-switch.js')}}" type="text/javascript"></script>
 
 <script>
     $('#additional_stop_cancel_{{ $bookingSel->id }}_{{ $bookingSel->id }}').on('change.bootstrapSwitch', function(e) {

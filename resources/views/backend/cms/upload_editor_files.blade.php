@@ -1,18 +1,18 @@
 @extends('backend.template.main_template')
 @section('css')
         <!-- BEGIN PAGE LEVEL PLUGINS -->
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/datatables/datatables.min.css')}}" rel="stylesheet"
+<link href="{{asset('backend_assets/global/plugins/datatables/datatables.min.css')}}" rel="stylesheet"
       type="text/css"/>
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css')}}"
+<link href="{{asset('backend_assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css')}}"
       rel="stylesheet"
       type="text/css"/>
-<link href="{{url(RESOURCES_BACK_ASSETS.'/layouts/layout/css/bootstrap-lightbox.min.css')}}" rel="stylesheet"
+<link href="{{asset('layouts/layout/css/bootstrap-lightbox.min.css')}}" rel="stylesheet"
       type="text/css"/>
 
-{{--<link href="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/blueimp-gallery/blueimp-gallery.min.css') !!}"--}}
+{{--<link href="{!! asset('backend_assets/global/plugins/jquery-file-upload/blueimp-gallery/blueimp-gallery.min.css') !!}"--}}
       {{--rel="stylesheet"/>--}}
-{{--<link href="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/css/jquery.fileupload.css') !!}" rel="stylesheet"/>--}}
-{{--<link href="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/css/jquery.fileupload-ui.css') !!}" rel="stylesheet"/>--}}
+{{--<link href="{!! asset('backend_assets/global/plugins/jquery-file-upload/css/jquery.fileupload.css') !!}" rel="stylesheet"/>--}}
+{{--<link href="{!! asset('backend_assets/global/plugins/jquery-file-upload/css/jquery.fileupload-ui.css') !!}" rel="stylesheet"/>--}}
 
 <!-- END PAGE LEVEL PLUGINS -->
 @endsection
@@ -164,51 +164,51 @@
 
     @section('script')
             <!-- BEGIN PAGE LEVEL PLUGINS -->
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/scripts/datatable.js')}}" type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/datatables/datatables.min.js')}}"
+    <script src="{{asset('backend_assets/global/scripts/datatable.js')}}" type="text/javascript"></script>
+    <script src="{{asset('backend_assets/global/plugins/datatables/datatables.min.js')}}"
             type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js')}}"
+    <script src="{{asset('backend_assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js')}}"
             type="text/javascript"></script>
     <!-- END PAGE LEVEL PLUGINS -->
     <!-- BEGIN PAGE LEVEL SCRIPTS -->
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/pages/scripts/table-datatables-fixedheader.min.js')}}"
+    <script src="{{asset('pages/scripts/table-datatables-fixedheader.min.js')}}"
             type="text/javascript"></script>
     <!-- END PAGE LEVEL SCRIPTS -->
-    <script src="{{url('resources/views/backend/cms/ajax.js')}}" type="text/javascript"></script>
-    <script src="{{url('resources/views/backend/cms/table-datatables-managed.min.js')}}" type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/layouts/layout/scripts/bootstrap-lightbox.min.js')}}"
+    <script src="{{url('backend-js/cms/ajax.js')}}" type="text/javascript"></script>
+    <script src="{{url('backend-js/cms/table-datatables-managed.min.js')}}" type="text/javascript"></script>
+    <script src="{{asset('layouts/layout/scripts/bootstrap-lightbox.min.js')}}"
             type="text/javascript"></script>
 
 
 
 
 
-    {{--<script src="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/js/vendor/jquery.ui.widget.js') !!}"--}}
+    {{--<script src="{!! asset('backend_assets/global/plugins/jquery-file-upload/js/vendor/jquery.ui.widget.js') !!}"--}}
             {{--type="text/javascript"></script>--}}
-    {{--<script src="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/js/vendor/tmpl.min.js') !!}"--}}
+    {{--<script src="{!! asset('backend_assets/global/plugins/jquery-file-upload/js/vendor/tmpl.min.js') !!}"--}}
             {{--type="text/javascript"></script>--}}
-    {{--<script src="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/js/vendor/load-image.min.js') !!}"--}}
+    {{--<script src="{!! asset('backend_assets/global/plugins/jquery-file-upload/js/vendor/load-image.min.js') !!}"--}}
             {{--type="text/javascript"></script>--}}
-    {{--<script src="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/js/vendor/canvas-to-blob.min.js') !!}"--}}
+    {{--<script src="{!! asset('backend_assets/global/plugins/jquery-file-upload/js/vendor/canvas-to-blob.min.js') !!}"--}}
             {{--type="text/javascript"></script>--}}
-    {{--<script src="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/blueimp-gallery/jquery.blueimp-gallery.min.js') !!}"--}}
+    {{--<script src="{!! asset('backend_assets/global/plugins/jquery-file-upload/blueimp-gallery/jquery.blueimp-gallery.min.js') !!}"--}}
             {{--type="text/javascript"></script>--}}
-    {{--<script src="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/js/jquery.iframe-transport.js') !!}"--}}
-            {{--type="text/javascript"></script>--}}
-
-
-    {{--<script src="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/js/jquery.fileupload.js') !!}"--}}
-            {{--type="text/javascript"></script>--}}
-    {{--<script src="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/js/jquery.fileupload-process.js') !!}"--}}
-            {{--type="text/javascript"></script>--}}
-    {{--<script src="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/js/jquery.fileupload-image.js') !!}"--}}
+    {{--<script src="{!! asset('backend_assets/global/plugins/jquery-file-upload/js/jquery.iframe-transport.js') !!}"--}}
             {{--type="text/javascript"></script>--}}
 
-    {{--<script src="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/js/jquery.fileupload-validate.js') !!}"--}}
+
+    {{--<script src="{!! asset('backend_assets/global/plugins/jquery-file-upload/js/jquery.fileupload.js') !!}"--}}
             {{--type="text/javascript"></script>--}}
-    {{--<script src="{!! url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-file-upload/js/jquery.fileupload-ui.js') !!}"--}}
+    {{--<script src="{!! asset('backend_assets/global/plugins/jquery-file-upload/js/jquery.fileupload-process.js') !!}"--}}
             {{--type="text/javascript"></script>--}}
-    {{--<script src="{!! url(RESOURCES_BACK_ASSETS.'/pages/scripts/form-fileupload.min.js') !!}" type="text/javascript"></script>--}}
+    {{--<script src="{!! asset('backend_assets/global/plugins/jquery-file-upload/js/jquery.fileupload-image.js') !!}"--}}
+            {{--type="text/javascript"></script>--}}
+
+    {{--<script src="{!! asset('backend_assets/global/plugins/jquery-file-upload/js/jquery.fileupload-validate.js') !!}"--}}
+            {{--type="text/javascript"></script>--}}
+    {{--<script src="{!! asset('backend_assets/global/plugins/jquery-file-upload/js/jquery.fileupload-ui.js') !!}"--}}
+            {{--type="text/javascript"></script>--}}
+    {{--<script src="{!! url(asset('pages.'/pages/scripts/form-fileupload.min.js') !!}" type="text/javascript"></script>--}}
 
 
     <script>

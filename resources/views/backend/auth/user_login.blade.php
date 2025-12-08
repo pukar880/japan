@@ -15,9 +15,9 @@
 
     <!--end::Web font -->
     <!--begin::Base Styles -->
-    {{-- <link href="{{url(RESOURCES_BACK_ASSETS.'/login/vendors/base/vendors.bundle.css')}}" rel="stylesheet" type="text/css"/>
-    <link href="{{url(RESOURCES_BACK_ASSETS.'/login/demo/default/base/style.bundle.css')}}" rel="stylesheet" type="text/css"/>
-    <link href="{{url(RESOURCES_BACK_ASSETS.'/login/demo/default/base/custom.css')}}" rel="stylesheet" type="text/css"/> --}}
+    {{-- <link href="{{asset('backend_assets/login/vendors/base/vendors.bundle.css')}}" rel="stylesheet" type="text/css"/>
+    <link href="{{asset('backend_assets/login/demo/default/base/style.bundle.css')}}" rel="stylesheet" type="text/css"/>
+    <link href="{{asset('backend_assets/login/demo/default/base/custom.css')}}" rel="stylesheet" type="text/css"/> --}}
     <link rel="shortcut icon" href="{{url(COMPANY_FAVICON)}}"/>
 </head>
 <!-- end::Body -->
@@ -39,8 +39,8 @@
 {!! Form::close() !!}
 <!-- end:: Page -->
 <!--begin::Base Scripts -->
-<script src="{{url(RESOURCES_BACK_ASSETS.'/login/vendors/base/vendors.bundle.js')}}" type="text/javascript"></script>
-<script src="{{url(RESOURCES_BACK_ASSETS.'/login/demo/default/base/scripts.bundle.js')}}" type="text/javascript"></script>
+<script src="{{asset('backend_assets/login/vendors/base/vendors.bundle.js')}}" type="text/javascript"></script>
+<script src="{{asset('backend_assets/login/demo/default/base/scripts.bundle.js')}}" type="text/javascript"></script>
 <!--end::Base Scripts -->
 <!--begin::Page Snippets -->
 <script src="{{url(RESOURCES_VIEWS_BACKEND.'/auth/login.js')}}" type="text/javascript"></script>

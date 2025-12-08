@@ -166,7 +166,7 @@ $segment_4 = Request::segment(4);
                         </ul>
                     </li>
 
-                    
+
                     <?php /* ?>
                     <li class="nav-item @if($segment_2 == 'booking' && $segment_3 == 'expired') active <?php $expired_list_selected = 'selected'; ?> @else @endif">
                         <a href="{{url(ADMIN.'/booking/expired')}}" class="nav-link">
@@ -352,9 +352,9 @@ $segment_4 = Request::segment(4);
             @endif
 
             @if(isset(Auth::user()->id)?in_array(Auth::user()->role_id,[1,2,6]):'')
-            <li class="nav-item start @if($segment_2 == 'vendor') active open @else @endif">
-                <a href="{{url(ADMIN.'/vendor')}}" class="nav-link nav-toggle"><i class="fa fa-building"></i><span class="title text-capitalize">Partner </span>
-                    @if($segment_2 == '' || $segment_2 == 'vendor')
+            <li class="nav-item start @if($segment_2 == 'supplier') active open @else @endif">
+                <a href="{{url(ADMIN.'/supplier')}}" class="nav-link nav-toggle"><i class="fa fa-building"></i><span class="title text-capitalize">Partner </span>
+                    @if($segment_2 == '' || $segment_2 == 'supplier')
                     <span class="selected"></span>
                     @else
                     @endif

@@ -2,8 +2,8 @@
 @section('site_title')<title>{{ $title ?? config('app.name') }}</title>@endsection
 @section('css')
         <!-- BEGIN PAGE LEVEL PLUGINS -->
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/datatables/datatables.min.css')}}" rel="stylesheet" type="text/css"/>
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css')}}" rel="stylesheet"
+<link href="{{asset('backend_assets/global/plugins/datatables/datatables.min.css')}}" rel="stylesheet" type="text/css"/>
+<link href="{{asset('backend_assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css')}}" rel="stylesheet"
       type="text/css"/>
 @include('backend.vehicle_info.datatable_custom_style')
 <!-- END PAGE LEVEL PLUGINS -->
@@ -113,10 +113,10 @@
                                     <td> {{$val->disable ?? '' }} </td>
                                     <td> {{$val->engine_size ?? '' }} </td>
                                     <td> {{$val->vehicle_age ?? '' }} </td>
-                                    <td> 
+                                    <td>
                                     @if($val->date_of_registration != '0000-00-00' && $val->date_of_registration != null && $val->date_of_registration != '')
-                                        {{$val->date_of_registration ?? '' }} 
-                                    @endif                                    
+                                        {{$val->date_of_registration ?? '' }}
+                                    @endif
                                     </td>
                                     <td> {{$val->registration_no ?? '' }} </td>
                                     <td> {{$val->year_of_manufacture ?? '' }} </td>
@@ -205,14 +205,14 @@
 
     @section('script')
             <!-- BEGIN PAGE LEVEL PLUGINS -->
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/scripts/datatable.js')}}" type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/datatables/datatables.min.js')}}" type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js')}}"
+    <script src="{{asset('backend_assets/global/scripts/datatable.js')}}" type="text/javascript"></script>
+    <script src="{{asset('backend_assets/global/plugins/datatables/datatables.min.js')}}" type="text/javascript"></script>
+    <script src="{{asset('backend_assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js')}}"
             type="text/javascript"></script>
     <!-- END PAGE LEVEL PLUGINS -->
-    <script src="{{url('resources/views/backend/vehicle_info/ajax.js')}}" type="text/javascript"></script>
+    <script src="{{url('backend-js/vehicle_info/ajax.js')}}" type="text/javascript"></script>
     <!-- BEGIN PAGE LEVEL SCRIPTS -->
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/pages/scripts/table-datatables-fixedheader.min.js')}}" type="text/javascript"></script>
+    <script src="{{asset('pages/scripts/table-datatables-fixedheader.min.js')}}" type="text/javascript"></script>
     <!-- END PAGE LEVEL SCRIPTS -->
     @include('backend.vehicle_info.table-datatables-managed-min-js')
     <script>

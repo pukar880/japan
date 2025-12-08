@@ -1,7 +1,7 @@
 @extends('backend.template.main_template')
 @section('site_title')<title>{{ $title ?? config('app.name') }}</title>@endsection
 @section('css')
-<link href="{{url(RESOURCES_BACK_ASSETS.'/pages/css/invoice.min.css')}}" rel="stylesheet" type="text/css" />
+<link href="asset('pagescss/invoice.min.css')}}" rel="stylesheet" type="text/css" />
 <style>
     body:before {
         content: '株式会社JPS';
@@ -192,30 +192,30 @@
                         $driver_tax = isset($bookingSel->driver_tax) && ($bookingSel->driver_tax_title!='' && $bookingSel->driver_tax_title != null)?$bookingSel->driver_tax:0;
 
                         if($login_role_id != 5){
-                        $total_charge = $admin_charge_amt + 
-                                        $supplier_charge_amt + 
-                                        $driver_waiting_charge_amt + 
-                                        $driver_additional_amt + 
-                                        $driver_airport_transfer_charge + 
-                                        $driver_disposal_charge +  
-                                        $driver_tolls_charge +  
-                                        $driver_parking_charge +  
-                                        $driver_late_night_surcharge + 
-                                        $driver_early_morning_surcharge +  
-                                        $driver_other_charge + 
+                        $total_charge = $admin_charge_amt +
+                                        $supplier_charge_amt +
+                                        $driver_waiting_charge_amt +
+                                        $driver_additional_amt +
+                                        $driver_airport_transfer_charge +
+                                        $driver_disposal_charge +
+                                        $driver_tolls_charge +
+                                        $driver_parking_charge +
+                                        $driver_late_night_surcharge +
+                                        $driver_early_morning_surcharge +
+                                        $driver_other_charge +
                                         $driver_tax;
                                         }
                         if($login_role_id == 5){
-                            $total_charge = $supplier_charge_amt + 
-                                            $driver_waiting_charge_amt + 
-                                            $driver_additional_amt + 
-                                            $driver_airport_transfer_charge + 
-                                            $driver_disposal_charge +  
-                                            $driver_tolls_charge +  
-                                            $driver_parking_charge +  
-                                            $driver_late_night_surcharge + 
-                                            $driver_early_morning_surcharge +  
-                                            $driver_other_charge + 
+                            $total_charge = $supplier_charge_amt +
+                                            $driver_waiting_charge_amt +
+                                            $driver_additional_amt +
+                                            $driver_airport_transfer_charge +
+                                            $driver_disposal_charge +
+                                            $driver_tolls_charge +
+                                            $driver_parking_charge +
+                                            $driver_late_night_surcharge +
+                                            $driver_early_morning_surcharge +
+                                            $driver_other_charge +
                                             $driver_tax;
                                             }
                         ?>
@@ -238,8 +238,8 @@
                             @endif
                         @endif
                         <?php
-                        $waiting_on_site_date_time = \App\Libraries\Globallibrary::waitingOnSiteDateTime($bookingSel->id);                        
-                        $pax_met_date_time = \App\Libraries\Globallibrary::paxMetDateTime($bookingSel->id);                        
+                        $waiting_on_site_date_time = \App\Libraries\Globallibrary::waitingOnSiteDateTime($bookingSel->id);
+                        $pax_met_date_time = \App\Libraries\Globallibrary::paxMetDateTime($bookingSel->id);
                         $pick_up_date_time = $bookingSel->pick_up_date.' '.$bookingSel->pick_up_time;
                         ?>
                         @if(isset($driver_waiting_charge_amt) && $driver_waiting_charge_amt != '' && $driver_waiting_charge_amt_title != '' && $driver_waiting_charge_amt_title != null && $driver_waiting_charge_amt_title != 0)
@@ -314,7 +314,7 @@
                         </tr>
                         @endif
 
-                        
+
                         {{-- <tr>
                             <td><strong>On Location : </strong></td>
                             <td colspan=3 style="text-align:right; padding-right:10px;">Tolls Amount </td>
@@ -344,7 +344,7 @@
                                 <td colspan=2 style="background-color: darkgray;">PAX Met Date Time : {{ $pax_met_date_time }}</td>
                                 <td colspan=3>&nbsp;</td>
                             </tr>
-                            <?php                        
+                            <?php
                         $driver_waiting_time = \App\Libraries\Globallibrary::dateDiffShow($pick_up_date_time,$waiting_on_site_date_time);
                         ?>
                             <tr>
@@ -446,34 +446,34 @@
                         </div>
                         <div class="col-xs-3 invoice-block">
                             @if(in_array($login_role_id,[1,2,5,8]) && $bookingSel->driver_process_status_id==8 && $bookingSel->confirm_status=='Yes')
-                            <a href="#confirmAddChargetoPartner_{{$bookingSel->id }}" 
-                                data-ids="{{ $bookingSel->id }}" 
-                                data-admin_ids="{{ $bookingSel->confirm_by }}" 
-                                data-partner_ids="{{ $bookingSel->partner_id }}" 
-                                data-user="{{$bookingSel->admin_name ?? '' }}" 
-                                data-admin_charge_amt="{{$bookingSel->admin_charge_amt ?? '' }}" 
-                                data-supplier_charge_amt="{{$bookingSel->supplier_charge_amt ?? '' }}" 
+                            <a href="#confirmAddChargetoPartner_{{$bookingSel->id }}"
+                                data-ids="{{ $bookingSel->id }}"
+                                data-admin_ids="{{ $bookingSel->confirm_by }}"
+                                data-partner_ids="{{ $bookingSel->partner_id }}"
+                                data-user="{{$bookingSel->admin_name ?? '' }}"
+                                data-admin_charge_amt="{{$bookingSel->admin_charge_amt ?? '' }}"
+                                data-supplier_charge_amt="{{$bookingSel->supplier_charge_amt ?? '' }}"
 
-                                data-supplier_driver_waiting_charge_amt_title="{{$bookingSel->driver_waiting_charge_amt_title ?? '' }}" 
-                                data-supplier_driver_waiting_charge_amt="{{$bookingSel->driver_waiting_charge_amt ?? '' }}" 
-                                data-supplier_driver_additional_amt_title="{{$bookingSel->driver_additional_amt_title ?? '' }}" 
-                                data-supplier_driver_additional_amt="{{$bookingSel->driver_additional_amt ?? '' }}" 
-                                data-supplier_driver_airport_transfer_charge_title="{{$bookingSel->driver_airport_transfer_charge_title ?? '' }}" 
-                                data-supplier_driver_airport_transfer_charge="{{$bookingSel->driver_airport_transfer_charge ?? '' }}" 
-                                data-supplier_driver_disposal_charge_title="{{$bookingSel->driver_disposal_charge_title ?? '' }}" 
-                                data-supplier_driver_disposal_charge="{{$bookingSel->driver_disposal_charge ?? '' }}" 
-                                data-supplier_driver_tolls_charge_title="{{$bookingSel->driver_tolls_charge_title ?? '' }}" 
-                                data-supplier_driver_tolls_charge="{{$bookingSel->driver_tolls_charge ?? '' }}" 
-                                data-supplier_driver_parking_charge_title="{{$bookingSel->driver_parking_charge_title ?? '' }}" 
-                                data-supplier_driver_parking_charge="{{$bookingSel->driver_parking_charge ?? '' }}" 
-                                data-supplier_driver_late_night_surcharge_title="{{$bookingSel->driver_late_night_surcharge_title ?? '' }}" 
-                                data-supplier_driver_late_night_surcharge="{{$bookingSel->driver_late_night_surcharge ?? '' }}" 
-                                data-supplier_driver_early_morning_surcharge_title="{{$bookingSel->driver_early_morning_surcharge_title ?? '' }}" 
-                                data-supplier_driver_early_morning_surcharge="{{$bookingSel->driver_early_morning_surcharge ?? '' }}" 
-                                data-supplier_driver_other_charge_title="{{$bookingSel->driver_other_charge_title ?? '' }}" 
-                                data-supplier_driver_other_charge="{{$bookingSel->driver_other_charge ?? '' }}" 
-                                data-supplier_driver_tax_title="{{$bookingSel->driver_tax_title ?? '' }}"  
-                                data-supplier_driver_tax="{{$bookingSel->driver_tax ?? '' }}"                                        
+                                data-supplier_driver_waiting_charge_amt_title="{{$bookingSel->driver_waiting_charge_amt_title ?? '' }}"
+                                data-supplier_driver_waiting_charge_amt="{{$bookingSel->driver_waiting_charge_amt ?? '' }}"
+                                data-supplier_driver_additional_amt_title="{{$bookingSel->driver_additional_amt_title ?? '' }}"
+                                data-supplier_driver_additional_amt="{{$bookingSel->driver_additional_amt ?? '' }}"
+                                data-supplier_driver_airport_transfer_charge_title="{{$bookingSel->driver_airport_transfer_charge_title ?? '' }}"
+                                data-supplier_driver_airport_transfer_charge="{{$bookingSel->driver_airport_transfer_charge ?? '' }}"
+                                data-supplier_driver_disposal_charge_title="{{$bookingSel->driver_disposal_charge_title ?? '' }}"
+                                data-supplier_driver_disposal_charge="{{$bookingSel->driver_disposal_charge ?? '' }}"
+                                data-supplier_driver_tolls_charge_title="{{$bookingSel->driver_tolls_charge_title ?? '' }}"
+                                data-supplier_driver_tolls_charge="{{$bookingSel->driver_tolls_charge ?? '' }}"
+                                data-supplier_driver_parking_charge_title="{{$bookingSel->driver_parking_charge_title ?? '' }}"
+                                data-supplier_driver_parking_charge="{{$bookingSel->driver_parking_charge ?? '' }}"
+                                data-supplier_driver_late_night_surcharge_title="{{$bookingSel->driver_late_night_surcharge_title ?? '' }}"
+                                data-supplier_driver_late_night_surcharge="{{$bookingSel->driver_late_night_surcharge ?? '' }}"
+                                data-supplier_driver_early_morning_surcharge_title="{{$bookingSel->driver_early_morning_surcharge_title ?? '' }}"
+                                data-supplier_driver_early_morning_surcharge="{{$bookingSel->driver_early_morning_surcharge ?? '' }}"
+                                data-supplier_driver_other_charge_title="{{$bookingSel->driver_other_charge_title ?? '' }}"
+                                data-supplier_driver_other_charge="{{$bookingSel->driver_other_charge ?? '' }}"
+                                data-supplier_driver_tax_title="{{$bookingSel->driver_tax_title ?? '' }}"
+                                data-supplier_driver_tax="{{$bookingSel->driver_tax ?? '' }}"
                                 data-rel="admin_charge" data-toggle="modal" data-title="Create Invoice to {{$bookingSel->partner ?? '' }} {{$bookingSel->partner_email ?? '' }}" data-message='Are you sure you want to add charge amount ?' class="btn btn-lg blue hidden-print margin-bottom-5"> Edit Invoice Charge</a>
                             @endif
                         </div>
@@ -484,7 +484,7 @@
                             </a>
                             @endif
                         </div>
-                        
+
                         <div class="col-xs-3 invoice-block">
                             <a class="btn btn-lg blue hidden-print margin-bottom-5" onclick="javascript:window.print();"> Print
                                 <i class="fa fa-print"></i>
@@ -569,7 +569,7 @@
                                 $("#acp_supplier_driver_other_charge_{{ $bookingSel->id }}").val(driver_other_charge);
                                 $("#acp_supplier_driver_tax_title_{{ $bookingSel->id }}").val(driver_tax_title);
                                 $("#acp_supplier_driver_tax_{{ $bookingSel->id }}").val(driver_tax);
-                                
+
                             });
                             $("#confirmAddChargetoPartner_{{ $bookingSel->id }}")
                                 .find(".modal-footer #confirm_yes")
@@ -785,30 +785,30 @@
                                             , headers: {
                                                 "X-CSRF-Token": $('meta[name="csrf-token"]').attr("content")
                                             , }
-                                            , data: "id=" + id + "&admin_ids=" + admin_ids + "&partner_ids=" + partner_ids + 
-                                            "&admin_charge_amt=" + admin_charge_amt + 
-                                            "&supplier_charge_amt=" + supplier_charge_amt + 
+                                            , data: "id=" + id + "&admin_ids=" + admin_ids + "&partner_ids=" + partner_ids +
+                                            "&admin_charge_amt=" + admin_charge_amt +
+                                            "&supplier_charge_amt=" + supplier_charge_amt +
 
-                                            "&driver_waiting_charge_amt_title=" + driver_waiting_charge_amt_title + 
-                                            "&driver_waiting_charge_amt=" + driver_waiting_charge_amt + 
-                                            "&driver_additional_amt_title=" + driver_additional_amt_title + 
-                                            "&driver_additional_amt=" + driver_additional_amt + 
-                                            "&driver_airport_transfer_charge_title=" + driver_airport_transfer_charge_title + 
-                                            "&driver_airport_transfer_charge=" + driver_airport_transfer_charge + 
-                                            "&driver_disposal_charge_title=" + driver_disposal_charge_title + 
-                                            "&driver_disposal_charge=" + driver_disposal_charge + 
-                                            "&driver_tolls_charge_title=" + driver_tolls_charge_title + 
-                                            "&driver_tolls_charge=" + driver_tolls_charge + 
-                                            "&driver_parking_charge_title=" + driver_parking_charge_title + 
-                                            "&driver_parking_charge=" + driver_parking_charge + 
-                                            "&driver_late_night_surcharge_title=" + driver_late_night_surcharge_title + 
-                                            "&driver_late_night_surcharge=" + driver_late_night_surcharge + 
-                                            "&driver_early_morning_surcharge_title=" + driver_early_morning_surcharge_title + 
-                                            "&driver_early_morning_surcharge=" + driver_early_morning_surcharge + 
+                                            "&driver_waiting_charge_amt_title=" + driver_waiting_charge_amt_title +
+                                            "&driver_waiting_charge_amt=" + driver_waiting_charge_amt +
+                                            "&driver_additional_amt_title=" + driver_additional_amt_title +
+                                            "&driver_additional_amt=" + driver_additional_amt +
+                                            "&driver_airport_transfer_charge_title=" + driver_airport_transfer_charge_title +
+                                            "&driver_airport_transfer_charge=" + driver_airport_transfer_charge +
+                                            "&driver_disposal_charge_title=" + driver_disposal_charge_title +
+                                            "&driver_disposal_charge=" + driver_disposal_charge +
+                                            "&driver_tolls_charge_title=" + driver_tolls_charge_title +
+                                            "&driver_tolls_charge=" + driver_tolls_charge +
+                                            "&driver_parking_charge_title=" + driver_parking_charge_title +
+                                            "&driver_parking_charge=" + driver_parking_charge +
+                                            "&driver_late_night_surcharge_title=" + driver_late_night_surcharge_title +
+                                            "&driver_late_night_surcharge=" + driver_late_night_surcharge +
+                                            "&driver_early_morning_surcharge_title=" + driver_early_morning_surcharge_title +
+                                            "&driver_early_morning_surcharge=" + driver_early_morning_surcharge +
                                             "&driver_other_charge_title=" + driver_other_charge_title +
                                             "&driver_other_charge=" + driver_other_charge +
                                             "&driver_tax_title=" + driver_tax_title +
-                                            "&driver_tax=" + driver_tax 
+                                            "&driver_tax=" + driver_tax
 
                                             , success: function(response) {
                                                 // console.log(response);

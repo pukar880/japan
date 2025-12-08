@@ -5,7 +5,7 @@ $globalObj = new Globallibrary();
 @extends('backend.template.main_template')
 @section('css')
 <!-- BEGIN PAGE LEVEL PLUGINS -->
-<link href="{{url(RESOURCES_BACK_ASSETS.'/pages/css/profile.min.css') }}" rel="stylesheet" type="text/css" />
+<link href="asset('pagescss/profile.min.css') }}" rel="stylesheet" type="text/css" />
 <style>
     .flip-scroll table,
     .table td .img-responsive {

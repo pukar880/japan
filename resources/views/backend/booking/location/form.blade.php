@@ -97,21 +97,21 @@
                         <!-- END VALIDATION STATES-->
                     </div>
 
-                   
+
                     {!! Form::close() !!}
                     <!-- END FORM-->
 
-                    
+
                 </div>
             </div>
         </div>
     </div>
 
-    
+
 @endsection
 
 @section('script')
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
+    <script src="{{asset('backend_assets/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
             type="text/javascript"></script>
-    <script src="{{url('resources/views/backend/location/validation.js')}}" type="text/javascript"></script>
+    <script src="{{url('backend-js/location/validation.js')}}" type="text/javascript"></script>
 @endsection

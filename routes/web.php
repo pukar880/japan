@@ -1,8 +1,12 @@
 <?php
 
+use App\Libraries\Globallibrary;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Mail;
 use App\Providers\RouteServiceProvider;
-
+use Illuminate\Support\Facades\Session;
+use App\Http\Controllers\HomeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,7 +26,7 @@ define("ADMIN", RouteServiceProvider::HOME);
 define("RESOURCES_UPLOADS", "resources/uploads");
 
 define("RESOURCES_GLOBAL_ASSETS", "resources/global_assets");
-define("RESOURCES_BACK_ASSETS", "resources/backend_assets");
+define("asset('pages", "resources/backend_assets");
 define("RESOURCES_FRONT_ASSETS", "resources/frontend_assets");
 
 
@@ -41,8 +45,32 @@ define('ADMIN_BASE_URL', url(ADMIN));
 //    return view('welcome');
 //});
 
+Route::get('backend-js/{path}', function ($path) {
+    $fullPath = resource_path('views/backend/' . $path);
 
+    if (!file_exists($fullPath)) {
+        abort(404);
+    }
 
+    return response()->file($fullPath, [
+        'Content-Type' => 'application/javascript'
+    ]);
+})->where('path', '.*');
+
+Route::get('resources/uploads/{path}', function ($path) {
+    // make sure we only keep the part after "uploads/"
+    $relativePath = ltrim(str_replace('resources/', '', 'resources/uploads/' . $path), '/');
+
+    $file = base_path($relativePath); // base_path since "resources/uploads" is not in resource_path()
+
+    if (!file_exists($file)) {
+        abort(404, "File not found: " . $file);
+    }
+
+    return response()->file($file, [
+        'Content-Type' => \Illuminate\Support\Facades\File::mimeType($file)
+    ]);
+})->where('path', '.*');
 
 /////////// START FOR FRONTEND SECTION PART //////////////////////
 Route::group(['prefix' => '/'], function () {
@@ -52,7 +80,7 @@ Route::group(['prefix' => '/'], function () {
     Route::any('currency', ['as' => 'currency', 'Middleware' => 'CurrencySwitcher', 'uses' => 'CurrencyController@currencySwitcher']);
     ///////  START FOR Cache Clear SECTION PART /////////////////
     Route::any('clear-cache', 'HomeController@clearCache');
-//    define("STDOUT", fopen('log.txt', 'w')); // generate log.txt file in project file
+    //    define("STDOUT", fopen('log.txt', 'w')); // generate log.txt file in project file
     ///////  START FOR Cache Clear SECTION PART /////////////////
     ///////  START FOR FRONTEND CmsController SECTION PART /////////////////
     Route::any('/', 'HomeController@index');
@@ -82,13 +110,13 @@ Route::group(['prefix' => ADMIN, 'middleware' => 'auth'], function () {
     // Route::post('user_auto_login', 'Auth\LoginController@user_auto_login');
 
     Route::any('checkLogin', 'Auth\LoginController@checkLogin');
-//    Route::get('logout', 'DashboardController@index');
+    //    Route::get('logout', 'DashboardController@index');
     // Route::post('login', 'Auth\LoginController@login');
     Route::get('logout', 'Auth\LoginController@logout');
     Route::get('/', 'DashboardController@index');
     Route::get('dashboard', 'DashboardController@index');
 
-//////// BACK ERROR MESSAGE START ///////////////////////////////////////
+    //////// BACK ERROR MESSAGE START ///////////////////////////////////////
     Route::group(['prefix' => 'error', 'as' => 'error_'], function () {
         Route::get('401', 'BackErrorController@back_error_401');
         Route::get('404', 'BackErrorController@back_error_404');
@@ -97,7 +125,7 @@ Route::group(['prefix' => ADMIN, 'middleware' => 'auth'], function () {
         Route::get('500', 'BackErrorController@back_error_500');
         Route::get('503', 'BackErrorController@back_error_503');
     });
-//////// BACK ERROR MESSAGE END ///////////////////////////////////////
+    //////// BACK ERROR MESSAGE END ///////////////////////////////////////
     Route::group(['prefix' => 'cache', 'as' => 'cache_'], function () {
         Route::any('list', 'CacheController@index');
         Route::any('clear', 'CacheController@clearCache');
@@ -403,19 +431,13 @@ Route::group(['prefix' => ADMIN, 'middleware' => 'auth'], function () {
         });
         Route::any('driver_location_track/{booking_id}', ['as' => 'driver_location_track', 'uses' => 'BookingController@driver_location_track']);
     });
-
-
-
-
 });
-
-use Illuminate\Support\Facades\Mail;
 
 Route::get('/test-mail', function () {
     try {
         Mail::raw('This is a test email.', function ($message) {
             $message->to('jbharatrhodes@gmail.com')
-                    ->subject('Test Email');
+                ->subject('Test Email');
         });
         return 'Email sent!';
     } catch (\Exception $e) {
@@ -425,14 +447,14 @@ Route::get('/test-mail', function () {
 
 
 /////////// END FOR BACKEND SECTION PART //////////////////////
-    $systemFileInfo = \App\Libraries\Globallibrary::systemFileInfo();
-    foreach ($systemFileInfo as $val) {
-        define($val->config_name, $val->features_image);
-    }
-    $systemInfo = \App\Libraries\Globallibrary::systemInfo();
-    foreach ($systemInfo as $val) {
-        define($val->config_name, $val->config_value);
-    }
+$systemFileInfo = \App\Libraries\Globallibrary::systemFileInfo();
+foreach ($systemFileInfo as $val) {
+    define($val->config_name, $val->features_image);
+}
+$systemInfo = \App\Libraries\Globallibrary::systemInfo();
+foreach ($systemInfo as $val) {
+    define($val->config_name, $val->config_value);
+}
 
 //$currencyInfo = app('App\Http\Controllers\CurrencyController')->getCurrencyInfo();
 //define('CURRENCY_SYMBOL', $currencyInfo->symbol);
@@ -451,4 +473,3 @@ if (!defined('CURRENCY_SYMBOL')) {
 //define("CURRENCY_VALUE", \App\Libraries\Globallibrary::setCurrentCurrencyValue());
 
 // define("COMPANY_FAVICON", "favicon.ico");
-

@@ -12,9 +12,9 @@ $display_order = (\Session::get('display_order'))?\Session::get('display_order')
 @extends('backend.template.main_template')
 @section('site_title')<title>{{ $title ?? config('app.name') }}</title>@endsection
 @section('css')
-    <link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-colorpicker/css/colorpicker.css')}}" rel="stylesheet" type="text/css"/>
-    <link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-minicolors/jquery.minicolors.css')}}" rel="stylesheet" type="text/css"/>
-    <link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css')}}" rel="stylesheet" type="text/css"/>
+    <link href="{{asset('backend_assets/global/plugins/bootstrap-colorpicker/css/colorpicker.css')}}" rel="stylesheet" type="text/css"/>
+    <link href="{{asset('backend_assets/global/plugins/jquery-minicolors/jquery.minicolors.css')}}" rel="stylesheet" type="text/css"/>
+    <link href="{{asset('backend_assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css')}}" rel="stylesheet" type="text/css"/>
 @endsection
 @section('content')
     @include('backend.flash_message.errors')
@@ -303,13 +303,13 @@ $display_order = (\Session::get('display_order'))?\Session::get('display_order')
 @endsection
 
 @section('script')
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
+    <script src="{{asset('backend_assets/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
             type="text/javascript"></script>
-    <script src="{{url('resources/views/backend/vehicle_info/validation.js')}}" type="text/javascript"></script>
+    <script src="{{url('backend-js/vehicle_info/validation.js')}}" type="text/javascript"></script>
 
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js')}}" type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/pages/scripts/components-date-time-pickers.min.js')}}" type="text/javascript"></script>
-    {{--<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js')}}" type="text/javascript"></script>--}}
+    <script src="{{asset('backend_assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js')}}" type="text/javascript"></script>
+    <script src="{{asset('pages/scripts/components-date-time-pickers.min.js')}}" type="text/javascript"></script>
+    {{--<script src="{{asset('backend_assets/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js')}}" type="text/javascript"></script>--}}
     <script type="text/javascript">
         $(document).ready(function () {
             $(".date-picker").datetimepicker({

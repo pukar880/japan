@@ -90,7 +90,7 @@
 @endsection
 
 @section('script')
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
+    <script src="{{asset('backend_assets/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
             type="text/javascript"></script>
-    <script src="{{url('resources/views/backend/note/validation.js')}}" type="text/javascript"></script>
+    <script src="{{url('backend-js/note/validation.js')}}" type="text/javascript"></script>
 @endsection

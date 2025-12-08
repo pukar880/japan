@@ -12,7 +12,7 @@ class Booking extends Model
 {
     protected $table = 'tbl_booking';
 
-    public function dashboardRiderBookingList($limit,$booking_id,$segment_2,$segment_3,$datas = null)
+    public function dashboardRiderBookingList($limit, $booking_id, $segment_2, $segment_3, $datas = null)
     {
 
         $sql = DB::table('tbl_booking as b');
@@ -36,10 +36,9 @@ class Booking extends Model
 
         $sql = $sql->leftJoin('users as ups', 'b.payment_status_updated_by', '=', 'ups.id');
         $sql = $sql->leftJoin('tbl_roles as rps', 'b.payment_status_updated_by_role_id', '=', 'rps.id');
-        $sql = $sql->where('b.id',$booking_id);
-        $sql = $sql->where('b.confirm_status','Yes');
-        if (in_array(Auth::user()->role_id, [1,2,6])) {
-
+        $sql = $sql->where('b.id', $booking_id);
+        $sql = $sql->where('b.confirm_status', 'Yes');
+        if (in_array(Auth::user()->role_id, [1, 2, 6])) {
         } elseif (in_array(Auth::user()->role_id, [3])) {
             $sql = $sql->where('b.partner_id', Auth::user()->id);
         } elseif (in_array(Auth::user()->role_id, [4])) {
@@ -173,14 +172,15 @@ class Booking extends Model
 
             'b.payment_status_updated_date',
             'b.payment_invoice_status',
-            'b.requested_date');
+            'b.requested_date'
+        );
         $sql = $sql->orderBy('b.pick_up_date_time', 'asc');
         $sql = $sql->orderBy('b.pick_up_time', 'asc');
         $sql = $sql->paginate($limit);
         return $sql;
     }
 
-    public function dashboardBookingList($limit,$booking_id,$segment_2,$segment_3,$datas = null)
+    public function dashboardBookingList($limit, $booking_id, $segment_2, $segment_3, $datas = null)
     {
 
         $sql = DB::table('tbl_booking as b');
@@ -204,10 +204,9 @@ class Booking extends Model
 
         $sql = $sql->leftJoin('users as ups', 'b.payment_status_updated_by', '=', 'ups.id');
         $sql = $sql->leftJoin('tbl_roles as rps', 'b.payment_status_updated_by_role_id', '=', 'rps.id');
-        $sql = $sql->where('b.id',$booking_id);
-        $sql = $sql->where('b.confirm_status','Yes');
-        if (in_array(Auth::user()->role_id, [1,2,6])) {
-
+        $sql = $sql->where('b.id', $booking_id);
+        $sql = $sql->where('b.confirm_status', 'Yes');
+        if (in_array(Auth::user()->role_id, [1, 2, 6])) {
         } elseif (in_array(Auth::user()->role_id, [3])) {
             $sql = $sql->where('b.partner_id', Auth::user()->id);
         } elseif (in_array(Auth::user()->role_id, [4])) {
@@ -338,14 +337,15 @@ class Booking extends Model
 
             'b.payment_status_updated_date',
             'b.payment_invoice_status',
-            'b.requested_date');
+            'b.requested_date'
+        );
         $sql = $sql->orderBy('b.pick_up_date_time', 'asc');
         $sql = $sql->orderBy('b.pick_up_time', 'asc');
         $sql = $sql->paginate($limit);
         return $sql;
     }
 
-    public function dashboardBookingListing($limit,$segment_2,$segment_3,$datas = null)
+    public function dashboardBookingListing($limit, $segment_2, $segment_3, $datas = null)
     {
 
         $sql = DB::table('tbl_booking as b');
@@ -370,8 +370,7 @@ class Booking extends Model
         $sql = $sql->leftJoin('users as ups', 'b.payment_status_updated_by', '=', 'ups.id');
         $sql = $sql->leftJoin('tbl_roles as rps', 'b.payment_status_updated_by_role_id', '=', 'rps.id');
 
-        if (in_array(Auth::user()->role_id, [1,2,6])) {
-
+        if (in_array(Auth::user()->role_id, [1, 2, 6])) {
         } elseif (in_array(Auth::user()->role_id, [3])) {
             $sql = $sql->where('b.partner_id', Auth::user()->id);
         } elseif (in_array(Auth::user()->role_id, [4])) {
@@ -385,7 +384,7 @@ class Booking extends Model
         $sql = $sql->where('b.pick_up_date', date('Y-m-d'));
         // $sql = $sql->where('b.pick_up_date_time', '<=', date('Y-m-d H:i:s'));
 
-        $sql = $sql->where('b.driver_process_status_id','!=', 8);
+        $sql = $sql->where('b.driver_process_status_id', '!=', 8);
         // $sql = $sql->whereDate('b.pick_up_date', Carbon::now());
         // $sql = $sql->where('b.pick_up_date_time', Carbon::now());
         // $sql = $sql->where('b.pick_up_date_time', '>', date('Y-m-d H:i:s'));
@@ -506,14 +505,15 @@ class Booking extends Model
 
             'b.payment_status_updated_date',
             'b.payment_invoice_status',
-            'b.requested_date');
-            $sql = $sql->orderBy('b.pick_up_date_time', 'asc');
-            $sql = $sql->orderBy('b.pick_up_time', 'asc');
+            'b.requested_date'
+        );
+        $sql = $sql->orderBy('b.pick_up_date_time', 'asc');
+        $sql = $sql->orderBy('b.pick_up_time', 'asc');
         $sql = $sql->paginate($limit);
         return $sql;
     }
 
-    public function dashboardBookingTomorrowListing($limit,$segment_2,$segment_3,$datas = null)
+    public function dashboardBookingTomorrowListing($limit, $segment_2, $segment_3, $datas = null)
     {
 
         $sql = DB::table('tbl_booking as b');
@@ -538,8 +538,7 @@ class Booking extends Model
         $sql = $sql->leftJoin('users as ups', 'b.payment_status_updated_by', '=', 'ups.id');
         $sql = $sql->leftJoin('tbl_roles as rps', 'b.payment_status_updated_by_role_id', '=', 'rps.id');
 
-        if (in_array(Auth::user()->role_id, [1,2,6])) {
-
+        if (in_array(Auth::user()->role_id, [1, 2, 6])) {
         } elseif (in_array(Auth::user()->role_id, [3])) {
             $sql = $sql->where('b.partner_id', Auth::user()->id);
         } elseif (in_array(Auth::user()->role_id, [4])) {
@@ -550,7 +549,7 @@ class Booking extends Model
             // $sql = $sql->where('b.driver_id', Auth::user()->id);
         }
 
-        $sql = $sql->where('b.driver_process_status_id','!=', 8);
+        $sql = $sql->where('b.driver_process_status_id', '!=', 8);
         $sql = $sql->where('b.pick_up_date', '>', date('Y-m-d'));
         // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(-1));
         // $sql = $sql->where('b.pick_up_date_time', '>', Carbon::now());
@@ -671,16 +670,17 @@ class Booking extends Model
 
             'b.payment_status_updated_date',
             'b.payment_invoice_status',
-            'b.requested_date');
-            $sql = $sql->orderBy('b.pick_up_date_time', 'asc');
-            $sql = $sql->orderBy('b.pick_up_time', 'asc');
+            'b.requested_date'
+        );
+        $sql = $sql->orderBy('b.pick_up_date_time', 'asc');
+        $sql = $sql->orderBy('b.pick_up_time', 'asc');
         $sql = $sql->paginate($limit);
         return $sql;
     }
 
 
 
-    public function bookingListingToday($limit,$segment_2,$segment_3,$datas = null)
+    public function bookingListingToday($limit, $segment_2, $segment_3, $datas = null)
     {
 
         $sql = DB::table('tbl_booking as b');
@@ -705,8 +705,7 @@ class Booking extends Model
         // $sql = $sql->leftJoin('users as ups', 'b.payment_status_updated_by', '=', 'ups.id');
         // $sql = $sql->leftJoin('tbl_roles as rps', 'b.payment_status_updated_by_role_id', '=', 'rps.id');
 
-        if (in_array(Auth::user()->role_id, [1,2,6])) {
-
+        if (in_array(Auth::user()->role_id, [1, 2, 6])) {
         } elseif (in_array(Auth::user()->role_id, [3])) {
             $sql = $sql->where('b.partner_id', Auth::user()->id);
         } elseif (in_array(Auth::user()->role_id, [4])) {
@@ -730,31 +729,24 @@ class Booking extends Model
         if (isset($datas['book_date']) && $datas['book_date'] == 'custom') {
             if (isset($datas['book_date_from']) && $datas['book_date_from'] != null && $datas['book_date_from'] != '' && isset($datas['book_date_to']) && $datas['book_date_to'] != null && $datas['book_date_to'] != '') {
                 $sql = $sql->whereBetween('b.pick_up_date', [$datas['book_date_from'], $datas['book_date_to']]);
-            }
-            elseif (isset($datas['book_date_from']) && $datas['book_date_from'] != null && $datas['book_date_from'] != '' && isset($datas['book_date_to']) && $datas['book_date_to'] == '') {
+            } elseif (isset($datas['book_date_from']) && $datas['book_date_from'] != null && $datas['book_date_from'] != '' && isset($datas['book_date_to']) && $datas['book_date_to'] == '') {
                 $sql = $sql->whereBetween('b.pick_up_date', [$datas['book_date_from'], $datas['book_date_from']]);
-            }
-            elseif (isset($datas['book_date_from']) && $datas['book_date_from'] == '' && isset($datas['book_date_to']) && $datas['book_date_to'] != null && $datas['book_date_to'] != '') {
+            } elseif (isset($datas['book_date_from']) && $datas['book_date_from'] == '' && isset($datas['book_date_to']) && $datas['book_date_to'] != null && $datas['book_date_to'] != '') {
                 $sql = $sql->whereBetween('b.pick_up_date', [$datas['book_date_to'], $datas['book_date_to']]);
-            }
-            elseif (isset($datas['book_date_from']) && $datas['book_date_from'] == '' && isset($datas['book_date_to']) && $datas['book_date_to'] == '') {
+            } elseif (isset($datas['book_date_from']) && $datas['book_date_from'] == '' && isset($datas['book_date_to']) && $datas['book_date_to'] == '') {
                 $sql = $sql->whereBetween('b.pick_up_date', [date('Y-m-d'), date('Y-m-d')]);
-            }else{
+            } else {
                 $sql = $sql->whereBetween('b.pick_up_date', [date('Y-m-d'), date('Y-m-d')]);
             }
-        }
-        elseif(isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] == 0) {
+        } elseif (isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] == 0) {
             $sql = $sql->whereDate('b.pick_up_date', Carbon::now()->subDays($datas['book_date']));
-        }
-        elseif(isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] == -1) {
+        } elseif (isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] == -1) {
             $sql = $sql->whereDate('b.pick_up_date', Carbon::now()->subDays($datas['book_date']));
-        }
-        elseif(isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] == -14) {
+        } elseif (isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] == -14) {
             $sql = $sql->whereBetween('b.pick_up_date', [Carbon::now()->subDays(-7), Carbon::now()->subDays($datas['book_date'])]);
-        }
-        elseif(isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] < -1 && $datas['book_date'] <> -14) {
+        } elseif (isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] < -1 && $datas['book_date'] <> -14) {
             $sql = $sql->whereBetween('b.pick_up_date', [date('Y-m-d'), Carbon::now()->subDays($datas['book_date'])]);
-        }else{
+        } else {
             // $sql = $sql->whereDate('b.pick_up_date', '>=', Carbon::now()->subDays(0));
             // $sql = $sql->whereDate('b.pick_up_date', Carbon::now());
             // $sql = $sql->whereDate('b.pick_up_date', '>=', Carbon::now()->subDays(-30));
@@ -795,25 +787,25 @@ class Booking extends Model
             $sql = $sql->where('b.payment_status', $datas['payment_status']);
         }
 
-        if($segment_3 == 'list'){
+        if ($segment_3 == 'list') {
             // $sql = $sql->whereBetween('b.pick_up_date', [Carbon::now()->subDays(7), Carbon::now()->subDays(-7)]);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', Carbon::now()->subDays(0));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
-            $sql = $sql->where('b.driver_process_status_id','!=', 8);
-            $sql = $sql->where('b.confirm_status','!=','No');
-            $sql = $sql->where('b.confirm_status','!=','Cancel');
+            $sql = $sql->where('b.driver_process_status_id', '!=', 8);
+            $sql = $sql->where('b.confirm_status', '!=', 'No');
+            $sql = $sql->where('b.confirm_status', '!=', 'Cancel');
             $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
         }
 
-        if($segment_3 == 'pending'){
-            $sql = $sql->where('b.confirm_status','No');
+        if ($segment_3 == 'pending') {
+            $sql = $sql->where('b.confirm_status', 'No');
             $sql = $sql->where('b.driver_process_status_id', 1);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', Carbon::now()->subDays(0));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
-        if($segment_3 == 'expired'){
-            $sql = $sql->where('b.confirm_status','No');
+        if ($segment_3 == 'expired') {
+            $sql = $sql->where('b.confirm_status', 'No');
             // $sql = $sql->where('b.supplier_id',null);
             // $sql = $sql->where('b.driver_id',null);
             // $sql = $sql->where('b.driver_process_status_id','<', 2);
@@ -822,12 +814,12 @@ class Booking extends Model
             $sql = $sql->where('b.pick_up_date_time', '<', Carbon::now());
             // $sql = $sql->where('b.pick_up_date_time', '<', Carbon::now()->subHours(24)));
         }
-        if($segment_3 == 'expired_confirmed'){
+        if ($segment_3 == 'expired_confirmed') {
             // $sql = $sql->whereIn('b.confirm_status',['No','Yes']);
-            $sql = $sql->where('b.confirm_status','Yes');
+            $sql = $sql->where('b.confirm_status', 'Yes');
             // $sql = $sql->where('b.supplier_id',null);
             // $sql = $sql->where('b.driver_id',null);
-            $sql = $sql->where('b.driver_process_status_id','!=', 8);
+            $sql = $sql->where('b.driver_process_status_id', '!=', 8);
             // $sql = $sql->where('b.payment_status',0);
             // $sql = $sql->where('b.pick_up_date', '<=',Carbon::now());
             // $sql = $sql->where('b.pick_up_date_time', '<', Carbon::now());
@@ -835,154 +827,154 @@ class Booking extends Model
             $sql = $sql->where('b.pick_up_date_time', '<', Carbon::now()->subDays(1));
         }
 
-        if($segment_3 == 'confirm'){
-            $sql = $sql->where('b.confirm_status','Yes');
-            $sql = $sql->where('b.payment_invoice_status',0);
-            $sql = $sql->where('b.payment_status',0);
-            $sql = $sql->where('b.driver_process_status_id','!=', 8);
+        if ($segment_3 == 'confirm') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
+            $sql = $sql->where('b.payment_invoice_status', 0);
+            $sql = $sql->where('b.payment_status', 0);
+            $sql = $sql->where('b.driver_process_status_id', '!=', 8);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
-        if($segment_3 == 'cancel'){
-            $sql = $sql->where('b.confirm_status','Cancel');
+        if ($segment_3 == 'cancel') {
+            $sql = $sql->where('b.confirm_status', 'Cancel');
             $sql = $sql->where('b.driver_process_status_id', 1);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', Carbon::now()->subDays(0));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
         }
-        if($segment_3 == 'supplier_assigned'){
-            $sql = $sql->where('b.supplier_id','!=',null);
+        if ($segment_3 == 'supplier_assigned') {
+            $sql = $sql->where('b.supplier_id', '!=', null);
             // $sql = $sql->where('b.driver_id',null);
             $sql = $sql->where('b.driver_process_status_id', '!=', 8);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
-        if($segment_3 == 'supplier_unassigned'){
-            $sql = $sql->where('b.confirm_status','Yes');
-            $sql = $sql->where('b.supplier_id',null);
-            $sql = $sql->where('b.driver_process_status_id','!=', 8);
-            $sql = $sql->where('b.payment_status',0);
+        if ($segment_3 == 'supplier_unassigned') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
+            $sql = $sql->where('b.supplier_id', null);
+            $sql = $sql->where('b.driver_process_status_id', '!=', 8);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
-        if($segment_3 == 'driver_assigned'){
-            $sql = $sql->where('b.supplier_id','!=',null);
-            $sql = $sql->where('b.driver_id','!=',null);
-            $sql = $sql->where('b.driver_process_status_id','!=', 8);
-            $sql = $sql->where('b.payment_status',0);
+        if ($segment_3 == 'driver_assigned') {
+            $sql = $sql->where('b.supplier_id', '!=', null);
+            $sql = $sql->where('b.driver_id', '!=', null);
+            $sql = $sql->where('b.driver_process_status_id', '!=', 8);
+            $sql = $sql->where('b.payment_status', 0);
             $sql = $sql->whereDate('b.pick_up_date', date('Y-m-d'));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
-        if($segment_3 == 'driver_unassigned'){
-            $sql = $sql->where('b.confirm_status','Yes');
-            $sql = $sql->where('b.supplier_id','!=',null);
-            $sql = $sql->where('b.driver_id',null);
-            $sql = $sql->where('b.driver_process_status_id','!=', 8);
-            $sql = $sql->where('b.payment_status',0);
+        if ($segment_3 == 'driver_unassigned') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
+            $sql = $sql->where('b.supplier_id', '!=', null);
+            $sql = $sql->where('b.driver_id', null);
+            $sql = $sql->where('b.driver_process_status_id', '!=', 8);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'driver_dispatch'){
-           $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'driver_dispatch') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 2);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'on_the_way'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'on_the_way') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 3);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'on_location'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'on_location') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 4);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'meet'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'meet') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 5);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'on_boarding'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'on_boarding') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 6);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'additional_stop'){
+        if ($segment_3 == 'additional_stop') {
             // $sql = $sql->where('b.additional_stop','Yes');
-            $sql = $sql->where('b.confirm_status','Yes');
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 7);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'completed'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'completed') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 8);
             // $sql = $sql->where('b.payment_invoice_status',0);
             // $sql = $sql->where('b.payment_status',0);
         }
-        if($segment_3 == 'not_invoice'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'not_invoice') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 8);
-            $sql = $sql->where('b.payment_invoice_status',0);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_invoice_status', 0);
+            $sql = $sql->where('b.payment_status', 0);
         }
-        if($segment_3 == 'invoiced'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'invoiced') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 8);
-            $sql = $sql->where('b.payment_invoice_status',1);
-            $sql = $sql->where('b.payment_status',0);
-        }
-
-        if($segment_3 == 'extra_charge_request'){
-            $sql = $sql->where('b.confirm_status','Yes');
-            $sql = $sql->where('b.driver_process_status_id', 8);
-            $sql = $sql->where('b.extra_charge_request','!=','');
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_invoice_status', 1);
+            $sql = $sql->where('b.payment_status', 0);
         }
 
-        if($segment_3 == 'payment_pending'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'extra_charge_request') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 8);
-            $sql = $sql->where('b.payment_invoice_status',1);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.extra_charge_request', '!=', '');
+            $sql = $sql->where('b.payment_status', 0);
         }
 
-        if($segment_3 == 'payment_confirmed'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'payment_pending') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 8);
-            $sql = $sql->where('b.payment_invoice_status',1);
-            $sql = $sql->where('b.payment_status',1);
+            $sql = $sql->where('b.payment_invoice_status', 1);
+            $sql = $sql->where('b.payment_status', 0);
+        }
+
+        if ($segment_3 == 'payment_confirmed') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
+            $sql = $sql->where('b.driver_process_status_id', 8);
+            $sql = $sql->where('b.payment_invoice_status', 1);
+            $sql = $sql->where('b.payment_status', 1);
         }
 
 
@@ -1114,7 +1106,7 @@ class Booking extends Model
     // end of bookingListingToday
 
     // start of bookingListing
-    public function bookingListing($limit,$segment_2,$segment_3,$datas = null)
+    public function bookingListing($limit, $segment_2, $segment_3, $datas = null)
     {
 
         $sql = DB::table('tbl_booking as b');
@@ -1139,8 +1131,7 @@ class Booking extends Model
         // $sql = $sql->leftJoin('users as ups', 'b.payment_status_updated_by', '=', 'ups.id');
         // $sql = $sql->leftJoin('tbl_roles as rps', 'b.payment_status_updated_by_role_id', '=', 'rps.id');
 
-        if (in_array(Auth::user()->role_id, [1,2,6])) {
-
+        if (in_array(Auth::user()->role_id, [1, 2, 6])) {
         } elseif (in_array(Auth::user()->role_id, [3])) {
             $sql = $sql->where('b.partner_id', Auth::user()->id);
         } elseif (in_array(Auth::user()->role_id, [4])) {
@@ -1164,31 +1155,24 @@ class Booking extends Model
         if (isset($datas['book_date']) && $datas['book_date'] == 'custom') {
             if (isset($datas['book_date_from']) && $datas['book_date_from'] != null && $datas['book_date_from'] != '' && isset($datas['book_date_to']) && $datas['book_date_to'] != null && $datas['book_date_to'] != '') {
                 $sql = $sql->whereBetween('b.pick_up_date', [$datas['book_date_from'], $datas['book_date_to']]);
-            }
-            elseif (isset($datas['book_date_from']) && $datas['book_date_from'] != null && $datas['book_date_from'] != '' && isset($datas['book_date_to']) && $datas['book_date_to'] == '') {
+            } elseif (isset($datas['book_date_from']) && $datas['book_date_from'] != null && $datas['book_date_from'] != '' && isset($datas['book_date_to']) && $datas['book_date_to'] == '') {
                 $sql = $sql->whereBetween('b.pick_up_date', [$datas['book_date_from'], $datas['book_date_from']]);
-            }
-            elseif (isset($datas['book_date_from']) && $datas['book_date_from'] == '' && isset($datas['book_date_to']) && $datas['book_date_to'] != null && $datas['book_date_to'] != '') {
+            } elseif (isset($datas['book_date_from']) && $datas['book_date_from'] == '' && isset($datas['book_date_to']) && $datas['book_date_to'] != null && $datas['book_date_to'] != '') {
                 $sql = $sql->whereBetween('b.pick_up_date', [$datas['book_date_to'], $datas['book_date_to']]);
-            }
-            elseif (isset($datas['book_date_from']) && $datas['book_date_from'] == '' && isset($datas['book_date_to']) && $datas['book_date_to'] == '') {
+            } elseif (isset($datas['book_date_from']) && $datas['book_date_from'] == '' && isset($datas['book_date_to']) && $datas['book_date_to'] == '') {
                 $sql = $sql->whereBetween('b.pick_up_date', [date('Y-m-d'), date('Y-m-d')]);
-            }else{
+            } else {
                 $sql = $sql->whereBetween('b.pick_up_date', [date('Y-m-d'), date('Y-m-d')]);
             }
-        }
-        elseif(isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] == 0) {
+        } elseif (isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] == 0) {
             $sql = $sql->whereDate('b.pick_up_date', Carbon::now()->subDays($datas['book_date']));
-        }
-        elseif(isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] == -1) {
+        } elseif (isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] == -1) {
             $sql = $sql->whereDate('b.pick_up_date', Carbon::now()->subDays($datas['book_date']));
-        }
-        elseif(isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] == -14) {
+        } elseif (isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] == -14) {
             $sql = $sql->whereBetween('b.pick_up_date', [Carbon::now()->subDays(-7), Carbon::now()->subDays($datas['book_date'])]);
-        }
-        elseif(isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] < -1 && $datas['book_date'] <> -14) {
+        } elseif (isset($datas['book_date']) && $datas['book_date'] != 'custom' && $datas['book_date'] != '' && $datas['book_date'] != null && $datas['book_date'] < -1 && $datas['book_date'] <> -14) {
             $sql = $sql->whereBetween('b.pick_up_date', [date('Y-m-d'), Carbon::now()->subDays($datas['book_date'])]);
-        }else{
+        } else {
             // $sql = $sql->whereDate('b.pick_up_date', '>=', Carbon::now()->subDays(0));
             // $sql = $sql->whereDate('b.pick_up_date', Carbon::now());
             // $sql = $sql->whereDate('b.pick_up_date', '>=', Carbon::now()->subDays(-30));
@@ -1229,25 +1213,25 @@ class Booking extends Model
             $sql = $sql->where('b.payment_status', $datas['payment_status']);
         }
 
-        if($segment_3 == 'list'){
+        if ($segment_3 == 'list') {
             // $sql = $sql->whereBetween('b.pick_up_date', [Carbon::now()->subDays(7), Carbon::now()->subDays(-7)]);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', Carbon::now()->subDays(0));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
-            $sql = $sql->where('b.driver_process_status_id','!=', 8);
-            $sql = $sql->where('b.confirm_status','!=','No');
-            $sql = $sql->where('b.confirm_status','!=','Cancel');
+            $sql = $sql->where('b.driver_process_status_id', '!=', 8);
+            $sql = $sql->where('b.confirm_status', '!=', 'No');
+            $sql = $sql->where('b.confirm_status', '!=', 'Cancel');
             $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
         }
 
-        if($segment_3 == 'pending'){
-            $sql = $sql->where('b.confirm_status','No');
+        if ($segment_3 == 'pending') {
+            $sql = $sql->where('b.confirm_status', 'No');
             $sql = $sql->where('b.driver_process_status_id', 1);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', Carbon::now()->subDays(0));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
-        if($segment_3 == 'expired'){
-            $sql = $sql->where('b.confirm_status','No');
+        if ($segment_3 == 'expired') {
+            $sql = $sql->where('b.confirm_status', 'No');
             // $sql = $sql->where('b.supplier_id',null);
             // $sql = $sql->where('b.driver_id',null);
             // $sql = $sql->where('b.driver_process_status_id','<', 2);
@@ -1256,12 +1240,12 @@ class Booking extends Model
             $sql = $sql->where('b.pick_up_date_time', '<', Carbon::now());
             // $sql = $sql->where('b.pick_up_date_time', '<', Carbon::now()->subHours(24)));
         }
-        if($segment_3 == 'expired_confirmed'){
+        if ($segment_3 == 'expired_confirmed') {
             // $sql = $sql->whereIn('b.confirm_status',['No','Yes']);
-            $sql = $sql->where('b.confirm_status','Yes');
+            $sql = $sql->where('b.confirm_status', 'Yes');
             // $sql = $sql->where('b.supplier_id',null);
             // $sql = $sql->where('b.driver_id',null);
-            $sql = $sql->where('b.driver_process_status_id','!=', 8);
+            $sql = $sql->where('b.driver_process_status_id', '!=', 8);
             // $sql = $sql->where('b.payment_status',0);
             // $sql = $sql->where('b.pick_up_date', '<=',Carbon::now());
             // $sql = $sql->where('b.pick_up_date_time', '<', Carbon::now());
@@ -1269,154 +1253,154 @@ class Booking extends Model
             $sql = $sql->where('b.pick_up_date_time', '<', Carbon::now()->subDays(1));
         }
 
-        if($segment_3 == 'confirm'){
-            $sql = $sql->where('b.confirm_status','Yes');
-            $sql = $sql->where('b.payment_invoice_status',0);
-            $sql = $sql->where('b.payment_status',0);
-            $sql = $sql->where('b.driver_process_status_id','!=', 8);
+        if ($segment_3 == 'confirm') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
+            $sql = $sql->where('b.payment_invoice_status', 0);
+            $sql = $sql->where('b.payment_status', 0);
+            $sql = $sql->where('b.driver_process_status_id', '!=', 8);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
-        if($segment_3 == 'cancel'){
-            $sql = $sql->where('b.confirm_status','Cancel');
+        if ($segment_3 == 'cancel') {
+            $sql = $sql->where('b.confirm_status', 'Cancel');
             $sql = $sql->where('b.driver_process_status_id', 1);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', Carbon::now()->subDays(0));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
         }
-        if($segment_3 == 'supplier_assigned'){
-            $sql = $sql->where('b.supplier_id','!=',null);
+        if ($segment_3 == 'supplier_assigned') {
+            $sql = $sql->where('b.supplier_id', '!=', null);
             // $sql = $sql->where('b.driver_id',null);
             $sql = $sql->where('b.driver_process_status_id', '!=', 8);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
-        if($segment_3 == 'supplier_unassigned'){
-            $sql = $sql->where('b.confirm_status','Yes');
-            $sql = $sql->where('b.supplier_id',null);
-            $sql = $sql->where('b.driver_process_status_id','!=', 8);
-            $sql = $sql->where('b.payment_status',0);
+        if ($segment_3 == 'supplier_unassigned') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
+            $sql = $sql->where('b.supplier_id', null);
+            $sql = $sql->where('b.driver_process_status_id', '!=', 8);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
-        if($segment_3 == 'driver_assigned'){
-            $sql = $sql->where('b.supplier_id','!=',null);
-            $sql = $sql->where('b.driver_id','!=',null);
-            $sql = $sql->where('b.driver_process_status_id','!=', 8);
-            $sql = $sql->where('b.payment_status',0);
+        if ($segment_3 == 'driver_assigned') {
+            $sql = $sql->where('b.supplier_id', '!=', null);
+            $sql = $sql->where('b.driver_id', '!=', null);
+            $sql = $sql->where('b.driver_process_status_id', '!=', 8);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
-        if($segment_3 == 'driver_unassigned'){
-            $sql = $sql->where('b.confirm_status','Yes');
-            $sql = $sql->where('b.supplier_id','!=',null);
-            $sql = $sql->where('b.driver_id',null);
-            $sql = $sql->where('b.driver_process_status_id','!=', 8);
-            $sql = $sql->where('b.payment_status',0);
+        if ($segment_3 == 'driver_unassigned') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
+            $sql = $sql->where('b.supplier_id', '!=', null);
+            $sql = $sql->where('b.driver_id', null);
+            $sql = $sql->where('b.driver_process_status_id', '!=', 8);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'driver_dispatch'){
-           $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'driver_dispatch') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 2);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'on_the_way'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'on_the_way') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 3);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'on_location'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'on_location') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 4);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'meet'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'meet') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 5);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'on_boarding'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'on_boarding') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 6);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'additional_stop'){
+        if ($segment_3 == 'additional_stop') {
             // $sql = $sql->where('b.additional_stop','Yes');
-            $sql = $sql->where('b.confirm_status','Yes');
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 7);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_status', 0);
             // $sql = $sql->whereDate('b.pick_up_date', '>=', date('Y-m-d'));
             $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now()->subDays(1));
             // $sql = $sql->where('b.pick_up_date_time', '>=', Carbon::now());
         }
 
-        if($segment_3 == 'completed'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'completed') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 8);
             // $sql = $sql->where('b.payment_invoice_status',0);
             // $sql = $sql->where('b.payment_status',0);
         }
-        if($segment_3 == 'not_invoice'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'not_invoice') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 8);
-            $sql = $sql->where('b.payment_invoice_status',0);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_invoice_status', 0);
+            $sql = $sql->where('b.payment_status', 0);
         }
-        if($segment_3 == 'invoiced'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'invoiced') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 8);
-            $sql = $sql->where('b.payment_invoice_status',1);
-            $sql = $sql->where('b.payment_status',0);
-        }
-
-        if($segment_3 == 'extra_charge_request'){
-            $sql = $sql->where('b.confirm_status','Yes');
-            $sql = $sql->where('b.driver_process_status_id', 8);
-            $sql = $sql->where('b.extra_charge_request','!=','');
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.payment_invoice_status', 1);
+            $sql = $sql->where('b.payment_status', 0);
         }
 
-        if($segment_3 == 'payment_pending'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'extra_charge_request') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 8);
-            $sql = $sql->where('b.payment_invoice_status',1);
-            $sql = $sql->where('b.payment_status',0);
+            $sql = $sql->where('b.extra_charge_request', '!=', '');
+            $sql = $sql->where('b.payment_status', 0);
         }
 
-        if($segment_3 == 'payment_confirmed'){
-            $sql = $sql->where('b.confirm_status','Yes');
+        if ($segment_3 == 'payment_pending') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
             $sql = $sql->where('b.driver_process_status_id', 8);
-            $sql = $sql->where('b.payment_invoice_status',1);
-            $sql = $sql->where('b.payment_status',1);
+            $sql = $sql->where('b.payment_invoice_status', 1);
+            $sql = $sql->where('b.payment_status', 0);
+        }
+
+        if ($segment_3 == 'payment_confirmed') {
+            $sql = $sql->where('b.confirm_status', 'Yes');
+            $sql = $sql->where('b.driver_process_status_id', 8);
+            $sql = $sql->where('b.payment_invoice_status', 1);
+            $sql = $sql->where('b.payment_status', 1);
         }
 
 
@@ -1540,10 +1524,9 @@ class Booking extends Model
 
             // 'b.requested_date'
         );
-        if($segment_3 == 'completed') {
+        if ($segment_3 == 'completed') {
             $sql = $sql->orderBy('b.pick_up_date_time', 'desc');
-        }
-        else {
+        } else {
             $sql = $sql->orderBy('b.pick_up_date_time', 'asc');
         }
         $sql = $sql->orderBy('b.pick_up_time', 'asc');
@@ -1553,7 +1536,7 @@ class Booking extends Model
     // end of bookingListing
 
 
-    public function bookingList($limit,$booking_id)
+    public function bookingList($limit, $booking_id)
     {
         $sql = DB::table('tbl_booking as b');
         $sql = $sql->leftJoin('users as up', 'b.partner_id', '=', 'up.id');
@@ -1565,7 +1548,7 @@ class Booking extends Model
         $sql = $sql->leftJoin('tbl_driver_process_status as dps', 'b.driver_process_status_id', '=', 'dps.id');
 
         $sql = $sql->leftJoin('users as uc', 'b.confirm_by', '=', 'uc.id');
-        $sql = $sql->where('b.id',$booking_id);
+        $sql = $sql->where('b.id', $booking_id);
         $sql = $sql->select(
             'b.id',
             'b.partner_id',
@@ -1629,7 +1612,7 @@ class Booking extends Model
 
     public function showDriverList($id)
     {
-        $select_drivers = DB::table('users')->where('license_expired_date','>=',date('Y-m-d'))->where('status', 1)->where('created_by', $id)->get();
+        $select_drivers = DB::table('users')->where('license_expired_date', '>=', date('Y-m-d'))->where('status', 1)->where('created_by', $id)->get();
         return json_encode($select_drivers);
     }
 
@@ -1785,14 +1768,16 @@ class Booking extends Model
 
             'b.payment_status_updated_date',
             'b.payment_invoice_status',
-            'b.requested_date');
+            'b.requested_date'
+        );
         $sql = $sql->first();
         return $sql;
     }
 
-    public function bookingDriverLocationTrackDetailList($booking_id){
+    public function bookingDriverLocationTrackDetailList($booking_id)
+    {
         $bookingSel = self::bookingSel($booking_id);
-        if($bookingSel->driver_process_status_id == 8){
+        if ($bookingSel->driver_process_status_id == 8) {
             $sql = DB::table('tbl_booking_driver_location_track as bdlt');
             $sql = $sql->leftJoin('tbl_driver_process_status as dps', 'bdlt.driver_process_status_id', '=', 'dps.id');
             $sql = $sql->where('booking_id', $booking_id);
@@ -1804,10 +1789,10 @@ class Booking extends Model
                 'bdlt.status_changed_datetime',
                 'dps.title as driver_process_status'
             );
-            $sql = $sql->orderBy('id','asc');
-            $sql = $sql->orderBy('driver_process_status_id','asc');
+            $sql = $sql->orderBy('id', 'asc');
+            $sql = $sql->orderBy('driver_process_status_id', 'asc');
             $sql = $sql->get();
-        }else{
+        } else {
             $sql = DB::table('tbl_booking_driver_location_track as bdlt');
             $sql = $sql->leftJoin('tbl_driver_process_status as dps', 'bdlt.driver_process_status_id', '=', 'dps.id');
             $sql = $sql->where('booking_id', $booking_id);
@@ -1819,8 +1804,8 @@ class Booking extends Model
                 'bdlt.status_changed_datetime',
                 'dps.title as driver_process_status'
             );
-            $sql = $sql->orderBy('id','asc');
-            $sql = $sql->orderBy('driver_process_status_id','asc');
+            $sql = $sql->orderBy('id', 'asc');
+            $sql = $sql->orderBy('driver_process_status_id', 'asc');
             // $sql = $sql->limit(10);
             $sql = $sql->get();
         }
@@ -1850,7 +1835,7 @@ class Booking extends Model
     {
         $sql = DB::table('tbl_booking_additional_stop_location as al');
         $sql = $sql->where('al.booking_id', $booking_id);
-        $sql = $sql->orderBy('al.id','asc');
+        $sql = $sql->orderBy('al.id', 'asc');
         $sql = $sql->get();
         return $sql;
     }
@@ -1858,7 +1843,7 @@ class Booking extends Model
     // start of saveBooking
     public function saveBooking($datas)
     {
-//        dd($datas);
+        //        dd($datas);
         $additional_stop = isset($datas['additional_stop']) ? Globallibrary::getSwitch($datas['additional_stop']) : 'No';
         $additional_stop_location = '';
         if ($additional_stop == 'Yes') {
@@ -1870,67 +1855,68 @@ class Booking extends Model
         }
         $accessibles = isset($datas['accessibles']) ? Globallibrary::getSwitch($datas['accessibles']) : 'No';
         $partner_role_id = Globallibrary::getRoleId($datas['partner_id']);
-        if(isset($datas['driver_id'])){
+        if (isset($datas['driver_id'])) {
             $supplier_id = Globallibrary::getSupplierId($datas['driver_id']);
         }
 
         $dialing_code = isset($datas['dialing_code_id']) ? Globallibrary::getDialingCode($datas['dialing_code_id']) : '';
-        $pick_up_date_time = isset($datas['pick_up_date']) ? $datas['pick_up_date'].' '.$datas['pick_up_time'].':00' : '';
-            $sql = DB::table('tbl_booking')->insertGetId([
-                'partner_id' => isset($datas['partner_id']) ? $datas['partner_id'] : '',
-                'partner_booking_no' => isset($datas['partner_booking_no']) ? $datas['partner_booking_no'] : '',
-                'partner_role_id' => isset($partner_role_id) ? $partner_role_id : null,
-                'body_style_type_id' => isset($datas['body_style_type_id']) ? $datas['body_style_type_id'] : '',
-                'vehicle_type_id' => isset($datas['vehicle_type_id']) ? $datas['vehicle_type_id'] : '',
-                'vehicle_info_id' => isset($datas['vehicle_info_id']) ? $datas['vehicle_info_id'] : '',
-                'pick_up_date' => isset($datas['pick_up_date']) ? $datas['pick_up_date'] : '',
-                'pick_up_time' => isset($datas['pick_up_time']) ? $datas['pick_up_time'] : '',
-                'pick_up_date_time' => isset($datas['pick_up_date']) ? $pick_up_date_time : '',
-                'pick_up_location_id' => isset($datas['pick_up_location_id']) ? $datas['pick_up_location_id'] : '',
-                'pickup_terminal' => isset($datas['pickup_terminal']) ? $datas['pickup_terminal'] : '',
+        $pick_up_date_time = isset($datas['pick_up_date']) ? $datas['pick_up_date'] . ' ' . $datas['pick_up_time'] . ':00' : '';
+        $sql = DB::table('tbl_booking')->insertGetId([
+            'partner_id' => isset($datas['partner_id']) ? $datas['partner_id'] : '',
+            'partner_booking_no' => isset($datas['partner_booking_no']) ? $datas['partner_booking_no'] : '',
+            'partner_role_id' => isset($partner_role_id) ? $partner_role_id : null,
+            'body_style_type_id' => isset($datas['body_style_type_id']) ? $datas['body_style_type_id'] : '',
+            'vehicle_type_id' => isset($datas['vehicle_type_id']) ? $datas['vehicle_type_id'] : '',
+            'vehicle_info_id' => isset($datas['vehicle_info_id']) ? $datas['vehicle_info_id'] : '',
+            'pick_up_date' => isset($datas['pick_up_date']) ? $datas['pick_up_date'] : '',
+            'pick_up_time' => isset($datas['pick_up_time']) ? $datas['pick_up_time'] : '',
+            'pick_up_date_time' => isset($datas['pick_up_date']) ? $pick_up_date_time : '',
+            'pick_up_location_id' => isset($datas['pick_up_location_id']) ? $datas['pick_up_location_id'] : '',
+            'pickup_terminal' => isset($datas['pickup_terminal']) ? $datas['pickup_terminal'] : '',
 
-                'arr_flight_no' => isset($datas['arr_flight_no']) ? $datas['arr_flight_no'] : '',
-                'arr_flight_date' => isset($datas['arr_flight_no']) ? $datas['arr_flight_date'] : '',
-                'arr_flight_time' => isset($datas['arr_flight_no']) ? $datas['arr_flight_time'] : '',
+            'arr_flight_no' => isset($datas['arr_flight_no']) ? $datas['arr_flight_no'] : '',
+            'arr_flight_date' => isset($datas['arr_flight_no']) ? $datas['arr_flight_date'] : '',
+            'arr_flight_time' => isset($datas['arr_flight_no']) ? $datas['arr_flight_time'] : '',
 
-                'additional_stop' => isset($additional_stop) ? $additional_stop : 'No',
-                'additional_stop_location_main' => isset($additional_stop_location) ? $additional_stop_location : '',
-                'additional_stop_location_2' => isset($additional_stop_location_2) ? $additional_stop_location_2 : '',
-                'additional_stop_location_3' => isset($additional_stop_location_3) ? $additional_stop_location_3 : '',
-                'additional_stop_location_4' => isset($additional_stop_location_4) ? $additional_stop_location_4 : '',
-                'additional_stop_location_5' => isset($additional_stop_location_5) ? $additional_stop_location_5 : '',
-                'drop_off_location_id' => isset($datas['drop_off_location_id']) ? $datas['drop_off_location_id'] : '',
-                'drop_off_terminal' => isset($datas['drop_off_terminal']) ? $datas['drop_off_terminal'] : '',
+            'additional_stop' => isset($additional_stop) ? $additional_stop : 'No',
+            'additional_stop_location_main' => isset($additional_stop_location) ? $additional_stop_location : '',
+            'additional_stop_location_2' => isset($additional_stop_location_2) ? $additional_stop_location_2 : '',
+            'additional_stop_location_3' => isset($additional_stop_location_3) ? $additional_stop_location_3 : '',
+            'additional_stop_location_4' => isset($additional_stop_location_4) ? $additional_stop_location_4 : '',
+            'additional_stop_location_5' => isset($additional_stop_location_5) ? $additional_stop_location_5 : '',
+            'drop_off_location_id' => isset($datas['drop_off_location_id']) ? $datas['drop_off_location_id'] : '',
+            'drop_off_terminal' => isset($datas['drop_off_terminal']) ? $datas['drop_off_terminal'] : '',
 
-                'dep_flight_no' => isset($datas['dep_flight_no']) ? $datas['dep_flight_no'] : '',
-                'dep_flight_date' => isset($datas['dep_flight_no']) ? $datas['dep_flight_date'] : '',
-                'dep_flight_time' => isset($datas['dep_flight_no']) ? $datas['dep_flight_time'] : '',
+            'dep_flight_no' => isset($datas['dep_flight_no']) ? $datas['dep_flight_no'] : '',
+            'dep_flight_date' => isset($datas['dep_flight_no']) ? $datas['dep_flight_date'] : '',
+            'dep_flight_time' => isset($datas['dep_flight_no']) ? $datas['dep_flight_time'] : '',
 
-                'no_of_passengers' => isset($datas['no_of_passengers']) ? $datas['no_of_passengers'] : '',
-                'luggage_count' => isset($datas['luggage_count']) ? $datas['luggage_count'] : '',
-                'accessibles' => isset($accessibles) ? $accessibles : 'NO',
-                // 'supplier_id' => isset($supplier_id) ? $supplier_id : null,
-                // 'driver_id' => isset($datas['driver_id']) ? $datas['driver_id'] : null,
-                'driver_issues' => isset($datas['driver_issues']) ? $datas['driver_issues'] : '',
-                'driver_process_status_id' => 1,
-                'c_title' => isset($datas['c_title']) ? $datas['c_title'] : '',
-                'c_first_name' => isset($datas['c_first_name']) ? $datas['c_first_name'] : '',
-                'c_last_name' => isset($datas['c_last_name']) ? $datas['c_last_name'] : '',
-                'c_display_name' => isset($datas['c_display_name']) ? $datas['c_display_name'] : '',
-                'dialing_code_id' => isset($datas['dialing_code_id']) ? $datas['dialing_code_id'] : '',
-                'dialing_code' => isset($dialing_code) ? $dialing_code : '',
-                'c_mobile' => isset($datas['c_mobile']) ? $datas['c_mobile'] : '',
-                'c_email' => isset($datas['c_email']) ? $datas['c_email'] : '',
-                'other_request' => isset($datas['other_request']) ? $datas['other_request'] : '',
-    //            'confirm_status' => isset($datas['confirm_status'])?$datas['confirm_status']:'',
-    //            'payment_status' => isset($datas['payment_status'])?$datas['payment_status']:'',
-                'requested_date' => date('Y-m-d H:i:s')
-            ]);
+            'no_of_passengers' => isset($datas['no_of_passengers']) ? $datas['no_of_passengers'] : '',
+            'luggage_count' => isset($datas['luggage_count']) ? $datas['luggage_count'] : '',
+            'accessibles' => isset($accessibles) ? $accessibles : 'NO',
+            // 'supplier_id' => isset($supplier_id) ? $supplier_id : null,
+            // 'driver_id' => isset($datas['driver_id']) ? $datas['driver_id'] : null,
+            'driver_issues' => isset($datas['driver_issues']) ? $datas['driver_issues'] : '',
+            'driver_process_status_id' => 1,
+            'c_title' => isset($datas['c_title']) ? $datas['c_title'] : '',
+            'c_first_name' => isset($datas['c_first_name']) ? $datas['c_first_name'] : '',
+            'c_last_name' => isset($datas['c_last_name']) ? $datas['c_last_name'] : '',
+            'c_display_name' => isset($datas['c_display_name']) ? $datas['c_display_name'] : '',
+            'dialing_code_id' => isset($datas['dialing_code_id']) ? $datas['dialing_code_id'] : '',
+            'dialing_code' => isset($dialing_code) ? $dialing_code : '',
+            'c_mobile' => isset($datas['c_mobile']) ? $datas['c_mobile'] : '',
+            'c_email' => isset($datas['c_email']) ? $datas['c_email'] : '',
+            'other_request' => isset($datas['other_request']) ? $datas['other_request'] : '',
+            //            'confirm_status' => isset($datas['confirm_status'])?$datas['confirm_status']:'',
+            //            'payment_status' => isset($datas['payment_status'])?$datas['payment_status']:'',
+            'requested_date' => date('Y-m-d H:i:s')
+        ]);
         return $sql;
     }
     // end of saveBooking
 
-    public function updateBookingUnique($id){
+    public function updateBookingUnique($id)
+    {
         $bookingSel = $this->bookingSel($id);
         $partner_id = $bookingSel->partner_id;
 
@@ -1944,7 +1930,7 @@ class Booking extends Model
 
 
         // $booking_no = 'BKN_'.$partner_id.$booking_id.$pick_up_time.$requested_date;
-        $booking_no = 'BKN_'.$booking_id.'_'.$pick_up_date.'_'.$requested_date;
+        $booking_no = 'BKN_' . $booking_id . '_' . $pick_up_date . '_' . $requested_date;
         $userSel = Globallibrary::getUserSel($bookingSel->partner_id);
         $words = explode(" ", $userSel->name);
         $acronym = "";
@@ -1952,27 +1938,28 @@ class Booking extends Model
             $acronym .= $w[0];
         }
         // $confirmation_no = strtoupper($acronym).'_'.$pick_up_date.$booking_month.$booking_year.'/'.$booking_id;
-        $confirmation_no = $pick_up_date.'/'.$booking_id.'_'.strtoupper($acronym);
+        $confirmation_no = $pick_up_date . '/' . $booking_id . '_' . strtoupper($acronym);
         // $invoice_no = 'INV_'.$partner_id.$booking_id.$pick_up_time.$requested_date;
-        $invoice_no = 'INV_'.$pick_up_date.'_'.$booking_id.'_'.strtoupper($acronym);
+        $invoice_no = 'INV_' . $pick_up_date . '_' . $booking_id . '_' . strtoupper($acronym);
 
         $sql = DB::table('tbl_booking')
-        ->where('id', $id)
-        ->update([
-            'booking_no' => $booking_no,
-            'confirmation_no' => $confirmation_no,
-            'invoice_no' => $invoice_no
-        ]);
+            ->where('id', $id)
+            ->update([
+                'booking_no' => $booking_no,
+                'confirmation_no' => $confirmation_no,
+                'invoice_no' => $invoice_no
+            ]);
         return $sql;
     }
 
-    public function saveAdditionalStopLocation($datas,$booking_id){
+    public function saveAdditionalStopLocation($datas, $booking_id)
+    {
         $additional_stop = isset($datas['additional_stop']) ? Globallibrary::getSwitch($datas['additional_stop']) : 'No';
         $additional_stop_location = '';
         if ($additional_stop == 'Yes') {
             DB::table('tbl_booking_additional_stop_location')->where('booking_id', $booking_id)->delete();
             if (isset($datas['additional_stop_location']) && !empty($datas['additional_stop_location'])) {
-                foreach ($datas['additional_stop_location'] as $key=>$alv) {
+                foreach ($datas['additional_stop_location'] as $key => $alv) {
                     DB::table('tbl_booking_additional_stop_location')->insert([
                         'booking_id' => $booking_id,
                         'additional_stop_location' => isset($alv) ? $alv : ''
@@ -1980,7 +1967,6 @@ class Booking extends Model
                 }
             }
         }
-
     }
 
     // start of editBooking
@@ -1997,18 +1983,18 @@ class Booking extends Model
         }
         $accessibles = isset($datas['accessibles']) ? Globallibrary::getSwitch($datas['accessibles']) : 'No';
 
-        if(isset($datas['driver_id']) && !empty($datas['driver_id'])){
+        if (isset($datas['driver_id']) && !empty($datas['driver_id'])) {
             $supplier_id = Globallibrary::getSupplierId($datas['driver_id']);
         }
 
         $dialing_code = isset($datas['dialing_code_id']) ? Globallibrary::getDialingCode($datas['dialing_code_id']) : '';
-        $pick_up_date_time = isset($datas['pick_up_date']) ? $datas['pick_up_date'].' '.$datas['pick_up_time'].':00' : '';
-        if (in_array(Auth::user()->role_id, [1,2,3,6])) {
+        $pick_up_date_time = isset($datas['pick_up_date']) ? $datas['pick_up_date'] . ' ' . $datas['pick_up_time'] . ':00' : '';
+        if (in_array(Auth::user()->role_id, [1, 2, 3, 6])) {
             $sql = DB::table('tbl_booking')
                 ->where('id', $id)
                 ->update([
-//                'partner_id' => isset($datas['partner_id']) ? $datas['partner_id'] : '',
-//                'partner_role_id' => isset($partner_role_id) ? $partner_role_id : null,
+                    //                'partner_id' => isset($datas['partner_id']) ? $datas['partner_id'] : '',
+                    //                'partner_role_id' => isset($partner_role_id) ? $partner_role_id : null,
                     'partner_booking_no' => isset($datas['partner_booking_no']) ? $datas['partner_booking_no'] : '',
                     'body_style_type_id' => isset($datas['body_style_type_id']) ? $datas['body_style_type_id'] : '',
                     'vehicle_type_id' => isset($datas['vehicle_type_id']) ? $datas['vehicle_type_id'] : '',
@@ -2112,35 +2098,36 @@ class Booking extends Model
         // }
 
         return $sql;
-    }// end of editBooking
+    } // end of editBooking
 
-    public function updateBooking($datas, $id){
-        $partner_booking_no = isset($datas['partner_booking_no'])?$datas['partner_booking_no']:'';
-        $body_style_type_id = isset($datas['body_style_type_id'])?$datas['body_style_type_id']:'';
-        $vehicle_type_id = isset($datas['vehicle_type_id'])?$datas['vehicle_type_id']:'';
-        $vehicle_info_id = isset($datas['vehicle_info_id'])?$datas['vehicle_info_id']:'';
-        $pick_up_date = isset($datas['pick_up_date'])?$datas['pick_up_date']:'';
-        $pick_up_time = isset($datas['pick_up_time'])?$datas['pick_up_time']:'';
-        $pick_up_location_id = isset($datas['pick_up_location_id'])?$datas['pick_up_location_id']:'';
-        $pickup_terminal = isset($datas['pickup_terminal'])?$datas['pickup_terminal']:'';
-        $arr_flight_no = isset($datas['arr_flight_no'])?$datas['arr_flight_no']:'';
-        $arr_flight_date = isset($datas['arr_flight_no'])?$datas['arr_flight_date']:'';
-        $arr_flight_time = isset($datas['arr_flight_no'])?$datas['arr_flight_time']:'';
-        $drop_off_location_id = isset($datas['drop_off_location_id'])?$datas['drop_off_location_id']:'';
-        $drop_off_terminal = isset($datas['drop_off_terminal'])?$datas['drop_off_terminal']:'';
-        $dep_flight_no = isset($datas['dep_flight_no'])?$datas['dep_flight_no']:'';
-        $dep_flight_date = isset($datas['dep_flight_no'])?$datas['dep_flight_date']:'';
-        $dep_flight_time = isset($datas['dep_flight_no'])?$datas['dep_flight_time']:'';
-        $no_of_passengers = isset($datas['no_of_passengers'])?$datas['no_of_passengers']:'';
-        $luggage_count = isset($datas['luggage_count'])?$datas['luggage_count']:'';
-        $c_title = isset($datas['c_title'])?$datas['c_title']:'';
-        $c_first_name = isset($datas['c_first_name'])?$datas['c_first_name']:'';
-        $c_last_name = isset($datas['c_last_name'])?$datas['c_last_name']:'';
-        $c_display_name = isset($datas['c_display_name'])?$datas['c_display_name']:'';
-        $c_mobile = isset($datas['c_mobile'])?$datas['c_mobile']:'';
-        $c_email = isset($datas['c_email'])?$datas['c_email']:'';
-        $other_request = isset($datas['other_request'])?$datas['other_request']:'';
-        $driver_issues = isset($datas['driver_issues'])?$datas['driver_issues']:'';
+    public function updateBooking($datas, $id)
+    {
+        $partner_booking_no = isset($datas['partner_booking_no']) ? $datas['partner_booking_no'] : '';
+        $body_style_type_id = isset($datas['body_style_type_id']) ? $datas['body_style_type_id'] : '';
+        $vehicle_type_id = isset($datas['vehicle_type_id']) ? $datas['vehicle_type_id'] : '';
+        $vehicle_info_id = isset($datas['vehicle_info_id']) ? $datas['vehicle_info_id'] : '';
+        $pick_up_date = isset($datas['pick_up_date']) ? $datas['pick_up_date'] : '';
+        $pick_up_time = isset($datas['pick_up_time']) ? $datas['pick_up_time'] : '';
+        $pick_up_location_id = isset($datas['pick_up_location_id']) ? $datas['pick_up_location_id'] : '';
+        $pickup_terminal = isset($datas['pickup_terminal']) ? $datas['pickup_terminal'] : '';
+        $arr_flight_no = isset($datas['arr_flight_no']) ? $datas['arr_flight_no'] : '';
+        $arr_flight_date = isset($datas['arr_flight_no']) ? $datas['arr_flight_date'] : '';
+        $arr_flight_time = isset($datas['arr_flight_no']) ? $datas['arr_flight_time'] : '';
+        $drop_off_location_id = isset($datas['drop_off_location_id']) ? $datas['drop_off_location_id'] : '';
+        $drop_off_terminal = isset($datas['drop_off_terminal']) ? $datas['drop_off_terminal'] : '';
+        $dep_flight_no = isset($datas['dep_flight_no']) ? $datas['dep_flight_no'] : '';
+        $dep_flight_date = isset($datas['dep_flight_no']) ? $datas['dep_flight_date'] : '';
+        $dep_flight_time = isset($datas['dep_flight_no']) ? $datas['dep_flight_time'] : '';
+        $no_of_passengers = isset($datas['no_of_passengers']) ? $datas['no_of_passengers'] : '';
+        $luggage_count = isset($datas['luggage_count']) ? $datas['luggage_count'] : '';
+        $c_title = isset($datas['c_title']) ? $datas['c_title'] : '';
+        $c_first_name = isset($datas['c_first_name']) ? $datas['c_first_name'] : '';
+        $c_last_name = isset($datas['c_last_name']) ? $datas['c_last_name'] : '';
+        $c_display_name = isset($datas['c_display_name']) ? $datas['c_display_name'] : '';
+        $c_mobile = isset($datas['c_mobile']) ? $datas['c_mobile'] : '';
+        $c_email = isset($datas['c_email']) ? $datas['c_email'] : '';
+        $other_request = isset($datas['other_request']) ? $datas['other_request'] : '';
+        $driver_issues = isset($datas['driver_issues']) ? $datas['driver_issues'] : '';
 
         $additional_stop = isset($datas['additional_stop']) ? Globallibrary::getSwitch($datas['additional_stop']) : 'No';
         $additional_stop_location = '';
@@ -2149,10 +2136,10 @@ class Booking extends Model
         }
         $accessibles = isset($datas['accessibles']) ? Globallibrary::getSwitch($datas['accessibles']) : 'No';
 
-        $dialing_code_id = isset($datas['dialing_code_id'])?$datas['dialing_code_id']:'';
+        $dialing_code_id = isset($datas['dialing_code_id']) ? $datas['dialing_code_id'] : '';
         $dialing_code = isset($datas['dialing_code_id']) ? Globallibrary::getDialingCode($datas['dialing_code_id']) : '';
-        $pick_up_date_time = isset($datas['pick_up_date']) ? $datas['pick_up_date'].' '.$datas['pick_up_time'].':00' : '';
-        if (in_array(Auth::user()->role_id, [1,2,6])) {
+        $pick_up_date_time = isset($datas['pick_up_date']) ? $datas['pick_up_date'] . ' ' . $datas['pick_up_time'] . ':00' : '';
+        if (in_array(Auth::user()->role_id, [1, 2, 6])) {
             $sql = DB::table('tbl_booking')
                 ->where('id', $id)
                 ->update([
@@ -2193,7 +2180,7 @@ class Booking extends Model
                 ]);
         }
 
-        if (in_array(Auth::user()->role_id, [1, 2,6])) {
+        if (in_array(Auth::user()->role_id, [1, 2, 6])) {
             $confirm_status = 'No';
             $confirm_by = null;
             $confirm_by_role_id = null;
@@ -2222,7 +2209,7 @@ class Booking extends Model
 
     public function editAdminConfirmStatus($datas, $id)
     {
-        if (in_array(Auth::user()->role_id, [1,2,3,5,6])) {
+        if (in_array(Auth::user()->role_id, [1, 2, 3, 5, 6])) {
             $confirm_status = 'No';
             $confirm_by = null;
             $confirm_by_role_id = null;
@@ -2245,33 +2232,34 @@ class Booking extends Model
         return $sql;
     }
 
-    public function updateBookingData($datas, $id){
-        $partner_booking_no = isset($datas['partner_booking_no'])?$datas['partner_booking_no']:'';
-        $body_style_type_id = isset($datas['body_style_type_id'])?$datas['body_style_type_id']:'';
-        $vehicle_type_id = isset($datas['vehicle_type_id'])?$datas['vehicle_type_id']:'';
-        $vehicle_info_id = isset($datas['vehicle_info_id'])?$datas['vehicle_info_id']:'';
-        $pick_up_date = isset($datas['pick_up_date'])?$datas['pick_up_date']:'';
-        $pick_up_time = isset($datas['pick_up_time'])?$datas['pick_up_time']:'';
-        $pick_up_location_id = isset($datas['pick_up_location_id'])?$datas['pick_up_location_id']:'';
-        $pickup_terminal = isset($datas['pickup_terminal'])?$datas['pickup_terminal']:'';
-        $arr_flight_no = isset($datas['arr_flight_no'])?$datas['arr_flight_no']:'';
-        $arr_flight_date = isset($datas['arr_flight_date'])?$datas['arr_flight_date']:'';
-        $arr_flight_time = isset($datas['arr_flight_time'])?$datas['arr_flight_time']:'';
-        $drop_off_location_id = isset($datas['drop_off_location_id'])?$datas['drop_off_location_id']:'';
-        $drop_off_terminal = isset($datas['drop_off_terminal'])?$datas['drop_off_terminal']:'';
-        $dep_flight_no = isset($datas['dep_flight_no'])?$datas['dep_flight_no']:'';
-        $dep_flight_date = isset($datas['dep_flight_date'])?$datas['dep_flight_date']:'';
-        $dep_flight_time = isset($datas['dep_flight_time'])?$datas['dep_flight_time']:'';
-        $no_of_passengers = isset($datas['no_of_passengers'])?$datas['no_of_passengers']:'';
-        $luggage_count = isset($datas['luggage_count'])?$datas['luggage_count']:'';
-        $c_title = isset($datas['c_title'])?$datas['c_title']:'';
-        $c_first_name = isset($datas['c_first_name'])?$datas['c_first_name']:'';
-        $c_last_name = isset($datas['c_last_name'])?$datas['c_last_name']:'';
-        $c_display_name = isset($datas['c_display_name'])?$datas['c_display_name']:'';
-        $c_mobile = isset($datas['c_mobile'])?$datas['c_mobile']:'';
-        $c_email = isset($datas['c_email'])?$datas['c_email']:'';
-        $other_request = isset($datas['other_request'])?$datas['other_request']:'';
-        $driver_issues = isset($datas['driver_issues'])?$datas['driver_issues']:'';
+    public function updateBookingData($datas, $id)
+    {
+        $partner_booking_no = isset($datas['partner_booking_no']) ? $datas['partner_booking_no'] : '';
+        $body_style_type_id = isset($datas['body_style_type_id']) ? $datas['body_style_type_id'] : '';
+        $vehicle_type_id = isset($datas['vehicle_type_id']) ? $datas['vehicle_type_id'] : '';
+        $vehicle_info_id = isset($datas['vehicle_info_id']) ? $datas['vehicle_info_id'] : '';
+        $pick_up_date = isset($datas['pick_up_date']) ? $datas['pick_up_date'] : '';
+        $pick_up_time = isset($datas['pick_up_time']) ? $datas['pick_up_time'] : '';
+        $pick_up_location_id = isset($datas['pick_up_location_id']) ? $datas['pick_up_location_id'] : '';
+        $pickup_terminal = isset($datas['pickup_terminal']) ? $datas['pickup_terminal'] : '';
+        $arr_flight_no = isset($datas['arr_flight_no']) ? $datas['arr_flight_no'] : '';
+        $arr_flight_date = isset($datas['arr_flight_date']) ? $datas['arr_flight_date'] : '';
+        $arr_flight_time = isset($datas['arr_flight_time']) ? $datas['arr_flight_time'] : '';
+        $drop_off_location_id = isset($datas['drop_off_location_id']) ? $datas['drop_off_location_id'] : '';
+        $drop_off_terminal = isset($datas['drop_off_terminal']) ? $datas['drop_off_terminal'] : '';
+        $dep_flight_no = isset($datas['dep_flight_no']) ? $datas['dep_flight_no'] : '';
+        $dep_flight_date = isset($datas['dep_flight_date']) ? $datas['dep_flight_date'] : '';
+        $dep_flight_time = isset($datas['dep_flight_time']) ? $datas['dep_flight_time'] : '';
+        $no_of_passengers = isset($datas['no_of_passengers']) ? $datas['no_of_passengers'] : '';
+        $luggage_count = isset($datas['luggage_count']) ? $datas['luggage_count'] : '';
+        $c_title = isset($datas['c_title']) ? $datas['c_title'] : '';
+        $c_first_name = isset($datas['c_first_name']) ? $datas['c_first_name'] : '';
+        $c_last_name = isset($datas['c_last_name']) ? $datas['c_last_name'] : '';
+        $c_display_name = isset($datas['c_display_name']) ? $datas['c_display_name'] : '';
+        $c_mobile = isset($datas['c_mobile']) ? $datas['c_mobile'] : '';
+        $c_email = isset($datas['c_email']) ? $datas['c_email'] : '';
+        $other_request = isset($datas['other_request']) ? $datas['other_request'] : '';
+        $driver_issues = isset($datas['driver_issues']) ? $datas['driver_issues'] : '';
 
         $additional_stop = isset($datas['additional_stop']) ? Globallibrary::getSwitch($datas['additional_stop']) : 'No';
         $additional_stop_location = '';
@@ -2280,10 +2268,10 @@ class Booking extends Model
         }
         $accessibles = isset($datas['accessibles']) ? Globallibrary::getSwitch($datas['accessibles']) : 'No';
 
-        $dialing_code_id = isset($datas['dialing_code_id'])?$datas['dialing_code_id']:'';
+        $dialing_code_id = isset($datas['dialing_code_id']) ? $datas['dialing_code_id'] : '';
         $dialing_code = isset($datas['dialing_code_id']) ? Globallibrary::getDialingCode($datas['dialing_code_id']) : '';
-        $pick_up_date_time = isset($datas['pick_up_date']) ? $datas['pick_up_date'].' '.$datas['pick_up_time'].':00' : '';
-        if (in_array(Auth::user()->role_id, [1,2,6])) {
+        $pick_up_date_time = isset($datas['pick_up_date']) ? $datas['pick_up_date'] . ' ' . $datas['pick_up_time'] . ':00' : '';
+        if (in_array(Auth::user()->role_id, [1, 2, 6])) {
             $sql = DB::table('tbl_booking')
                 ->where('id', $id)
                 ->update([
@@ -2325,9 +2313,10 @@ class Booking extends Model
         }
         return $sql;
     }
-    public function updateBookingEmailDescriptionData($datas, $id){
-        $email_description = isset($datas['email_description'])?$datas['email_description']:'';
-        if (in_array(Auth::user()->role_id, [1,2,3,5,6])) {
+    public function updateBookingEmailDescriptionData($datas, $id)
+    {
+        $email_description = isset($datas['email_description']) ? $datas['email_description'] : '';
+        if (in_array(Auth::user()->role_id, [1, 2, 3, 5, 6])) {
             $sql = DB::table('tbl_booking')
                 ->where('id', $id)
                 ->update([
@@ -2341,7 +2330,7 @@ class Booking extends Model
     public function editAdminAssignToSupplier($datas, $id)
     {
         $sql = '';
-        if (in_array(Auth::user()->role_id, [1,2,6])) {
+        if (in_array(Auth::user()->role_id, [1, 2, 6])) {
             $supplier_id = null;
             $assign_to_supplier_date = null;
             if (isset($datas['supplier_id']) && !empty($datas['supplier_id']) && $datas['supplier_id'] != 0) {
@@ -2349,49 +2338,48 @@ class Booking extends Model
                 $supplier_id = $datas['supplier_id'];
                 $assign_to_supplier_date = date('Y-m-d H:i:s');
                 $sql = DB::table('tbl_booking')
-                ->where('id', $id)
-                ->update([
-                    'assign_to_supplier_by' => $assign_to_supplier_by,
-                    'supplier_id' => $supplier_id,
-                    'assign_to_supplier_date' => $assign_to_supplier_date
-                ]);
-            }
-            elseif(isset($datas['supplier_id']) && !empty($datas['supplier_id']) && $datas['supplier_id'] == 0){
+                    ->where('id', $id)
+                    ->update([
+                        'assign_to_supplier_by' => $assign_to_supplier_by,
+                        'supplier_id' => $supplier_id,
+                        'assign_to_supplier_date' => $assign_to_supplier_date
+                    ]);
+            } elseif (isset($datas['supplier_id']) && !empty($datas['supplier_id']) && $datas['supplier_id'] == 0) {
                 $sql = DB::table('tbl_booking')
-                ->where('id', $id)
-                ->update([
-                    'assign_to_supplier_by' => Auth::user()->id,
-                    'supplier_id' => 0,
-                    'assign_to_supplier_date' => date('Y-m-d H:i:s')
-                ]);
-            }else{
+                    ->where('id', $id)
+                    ->update([
+                        'assign_to_supplier_by' => Auth::user()->id,
+                        'supplier_id' => 0,
+                        'assign_to_supplier_date' => date('Y-m-d H:i:s')
+                    ]);
+            } else {
                 $sql = DB::table('tbl_booking')
-                ->where('id', $id)
-                ->update([
-                    'assign_to_supplier_by' => Auth::user()->id,
-                    'supplier_id' => 0,
-                    'assign_to_supplier_date' => date('Y-m-d H:i:s')
-                ]);
+                    ->where('id', $id)
+                    ->update([
+                        'assign_to_supplier_by' => Auth::user()->id,
+                        'supplier_id' => 0,
+                        'assign_to_supplier_date' => date('Y-m-d H:i:s')
+                    ]);
             }
-
         }
         return $sql;
     }
 
-    public function invoiceSend($booking_id){
+    public function invoiceSend($booking_id)
+    {
         $sql = DB::table('tbl_booking')
-                ->where('id', $booking_id)
-                ->update([
-                    'payment_invoice_status' => 1,
-                    'payment_invoice_updated_by' => Auth::user()->id,
-                    'payment_invoice_updated_date' => date('Y-m-d H:i:s')
-                ]);
+            ->where('id', $booking_id)
+            ->update([
+                'payment_invoice_status' => 1,
+                'payment_invoice_updated_by' => Auth::user()->id,
+                'payment_invoice_updated_date' => date('Y-m-d H:i:s')
+            ]);
         return $sql;
     }
 
     public function editAdminAssignToDriver($datas, $id)
     {
-        if (in_array(Auth::user()->role_id, [1,2,6])) {
+        if (in_array(Auth::user()->role_id, [1, 2, 6])) {
             $supplier_id = null;
             $driver_id = null;
             $vehicle_registration_no = '';
@@ -2400,7 +2388,7 @@ class Booking extends Model
                 $assign_to_driver_by = Auth::user()->id;
                 $supplier_id = $datas['supplier_id'];
                 $driver_id = $datas['driver_id'];
-                $vehicle_registration_no = isset($datas['vehicle_registration_no'])?$datas['vehicle_registration_no']:'';
+                $vehicle_registration_no = isset($datas['vehicle_registration_no']) ? $datas['vehicle_registration_no'] : '';
                 $assign_to_driver_date = date('Y-m-d H:i:s');
             }
             $sql = DB::table('tbl_booking')
@@ -2417,10 +2405,10 @@ class Booking extends Model
     }
     public function editAdminAssignToDriverDescription($datas, $id)
     {
-        if (in_array(Auth::user()->role_id, [1,2,6])) {
+        if (in_array(Auth::user()->role_id, [1, 2, 6])) {
             $email_description = '';
             if (isset($datas['supplier_id']) && !empty($datas['supplier_id']) && isset($datas['driver_id']) && !empty($datas['driver_id'])) {
-                $email_description = isset($datas['email_description'])?$datas['email_description']:'';
+                $email_description = isset($datas['email_description']) ? $datas['email_description'] : '';
             }
             $sql = DB::table('tbl_booking')
                 ->where('id', $id)
@@ -2443,7 +2431,7 @@ class Booking extends Model
                 $assign_to_driver_by = Auth::user()->id;
                 $supplier_id = Auth::user()->id;
                 $driver_id = $datas['driver_id'];
-                $vehicle_registration_no = isset($datas['vehicle_registration_no'])?$datas['vehicle_registration_no']:'';
+                $vehicle_registration_no = isset($datas['vehicle_registration_no']) ? $datas['vehicle_registration_no'] : '';
                 $assign_to_driver_date = date('Y-m-d H:i:s');
             }
             $sql = DB::table('tbl_booking')
@@ -2455,13 +2443,13 @@ class Booking extends Model
                     'vehicle_registration_no' => $vehicle_registration_no,
                     'assign_to_driver_date' => $assign_to_driver_date
                 ]);
-             }
+        }
         return $sql;
     }
 
     public function adminSupplierDriverDispatchStatus($datas, $id)
     {
-        if (in_array(Auth::user()->role_id, [1,2,6,5])) {
+        if (in_array(Auth::user()->role_id, [1, 2, 6, 5])) {
             $sql = DB::table('tbl_booking')
                 ->where('id', $id)
                 ->update([
@@ -2475,7 +2463,7 @@ class Booking extends Model
     }
     public function adminSupplierDriverStatusEmailData($datas, $id)
     {
-        if (in_array(Auth::user()->role_id, [1,2,6,5])) {
+        if (in_array(Auth::user()->role_id, [1, 2, 6, 5])) {
             $sql = DB::table('tbl_booking')
                 ->where('id', $id)
                 ->update([
@@ -2487,7 +2475,7 @@ class Booking extends Model
 
     public function editDriverStatus($datas, $id)
     {
-        if (in_array(Auth::user()->role_id, [1,2,6,4])) {
+        if (in_array(Auth::user()->role_id, [1, 2, 6, 4])) {
             $sql = DB::table('tbl_booking')
                 ->where('id', $id)
                 ->update([
@@ -2503,26 +2491,26 @@ class Booking extends Model
 
     public function saveDriverLocationTrack($datas)
     {
-    //    dd($datas);
+        //    dd($datas);
         $sql = DB::table('tbl_booking_driver_location_track')->insertGetId([
-            'user_id' => isset($datas['user_id'])?$datas['user_id']:'',
-            'booking_id' => isset($datas['booking_id'])?$datas['booking_id']:'',
-            'driver_process_status_id' => isset($datas['driver_process_status_id'])?$datas['driver_process_status_id']:'',
-            'ip_address' => isset($datas['ip_address'])?$datas['ip_address']:'',
-            'country_name' => isset($datas['country_name'])?$datas['country_name']:'',
-            'country_code' => isset($datas['country_code'])?$datas['country_code']:'',
-            'region_code' => isset($datas['region_code'])?$datas['region_code']:'',
-            'region_name' => isset($datas['region_name'])?$datas['region_name']:'',
-            'city_name' => isset($datas['city_name'])?$datas['city_name']:'',
-            'zipcode' => isset($datas['zipcode'])?$datas['zipcode']:'',
-            'latitude' => isset($datas['latitude'])?$datas['latitude']:'',
-            'longitude' => isset($datas['longitude'])?$datas['longitude']:'',
-            'area_code' => isset($datas['area_code'])?$datas['area_code']:'',
-            'agent_platform' => isset($datas['agent_platform'])?$datas['agent_platform']:'',
-            'agent_device' => isset($datas['agent_device'])?$datas['agent_device']:'',
-            'agent_platform_version' => isset($datas['agent_platform_version'])?$datas['agent_platform_version']:'',
-            'agent_browser' => isset($datas['agent_browser'])?$datas['agent_browser']:'',
-            'agent_browser_version' => isset($datas['agent_browser_version'])?$datas['agent_browser_version']:'',
+            'user_id' => isset($datas['user_id']) ? $datas['user_id'] : '',
+            'booking_id' => isset($datas['booking_id']) ? $datas['booking_id'] : '',
+            'driver_process_status_id' => isset($datas['driver_process_status_id']) ? $datas['driver_process_status_id'] : '',
+            'ip_address' => isset($datas['ip_address']) ? $datas['ip_address'] : '',
+            'country_name' => isset($datas['country_name']) ? $datas['country_name'] : '',
+            'country_code' => isset($datas['country_code']) ? $datas['country_code'] : '',
+            'region_code' => isset($datas['region_code']) ? $datas['region_code'] : '',
+            'region_name' => isset($datas['region_name']) ? $datas['region_name'] : '',
+            'city_name' => isset($datas['city_name']) ? $datas['city_name'] : '',
+            'zipcode' => isset($datas['zipcode']) ? $datas['zipcode'] : '',
+            'latitude' => isset($datas['latitude']) ? $datas['latitude'] : '',
+            'longitude' => isset($datas['longitude']) ? $datas['longitude'] : '',
+            'area_code' => isset($datas['area_code']) ? $datas['area_code'] : '',
+            'agent_platform' => isset($datas['agent_platform']) ? $datas['agent_platform'] : '',
+            'agent_device' => isset($datas['agent_device']) ? $datas['agent_device'] : '',
+            'agent_platform_version' => isset($datas['agent_platform_version']) ? $datas['agent_platform_version'] : '',
+            'agent_browser' => isset($datas['agent_browser']) ? $datas['agent_browser'] : '',
+            'agent_browser_version' => isset($datas['agent_browser_version']) ? $datas['agent_browser_version'] : '',
             // 'agent_device' => isset($datas['agent_device'])?$datas['agent_device']:'',
             'status_changed_datetime' => date('Y-m-d H:i:s')
         ]);
@@ -2531,26 +2519,26 @@ class Booking extends Model
 
     public function saveDriverStatusTrack($datas)
     {
-    //    dd($datas);
+        //    dd($datas);
         $sql = DB::table('tbl_booking_driver_status_change_history')->insertGetId([
-            'user_id' => isset($datas['user_id'])?$datas['user_id']:'',
-            'booking_id' => isset($datas['booking_id'])?$datas['booking_id']:'',
-            'driver_process_status_id' => isset($datas['driver_process_status_id'])?$datas['driver_process_status_id']:'',
-            'ip_address' => isset($datas['ip_address'])?$datas['ip_address']:'',
+            'user_id' => isset($datas['user_id']) ? $datas['user_id'] : '',
+            'booking_id' => isset($datas['booking_id']) ? $datas['booking_id'] : '',
+            'driver_process_status_id' => isset($datas['driver_process_status_id']) ? $datas['driver_process_status_id'] : '',
+            'ip_address' => isset($datas['ip_address']) ? $datas['ip_address'] : '',
             'status_changed_datetime' => date('Y-m-d H:i:s')
         ]);
         return $sql;
     }
 
-    public function saveDriverMessage($current_id,$datas)
+    public function saveDriverMessage($current_id, $datas)
     {
-    //    dd($datas);
+        //    dd($datas);
         $sql = DB::table('tbl_booking_driver_message')->insert([
-            'user_id' => isset($datas['user_id'])?$datas['user_id']:'',
-            'booking_id' => isset($datas['booking_id'])?$datas['booking_id']:'',
-            'booking_driver_location_track_id' => isset($current_id)?$current_id:'',
-            'driver_process_status_id' => isset($datas['driver_process_status_id'])?$datas['driver_process_status_id']:'',
-            'message' => isset($datas['message'])?$datas['message']:'',
+            'user_id' => isset($datas['user_id']) ? $datas['user_id'] : '',
+            'booking_id' => isset($datas['booking_id']) ? $datas['booking_id'] : '',
+            'booking_driver_location_track_id' => isset($current_id) ? $current_id : '',
+            'driver_process_status_id' => isset($datas['driver_process_status_id']) ? $datas['driver_process_status_id'] : '',
+            'message' => isset($datas['message']) ? $datas['message'] : '',
             'message_date' => date('Y-m-d H:i:s')
         ]);
         return $sql;
@@ -2559,12 +2547,11 @@ class Booking extends Model
     // start of additionalStop
     public function additionalStop($ids, $driver_process_status_ids, $additional_stop_location)
     {
-        if (in_array(Auth::user()->role_id, [1,2,6,4])) {
+        if (in_array(Auth::user()->role_id, [1, 2, 6, 4])) {
             $bookingSel = self::bookingSel($ids);
-            if(isset($bookingSel->additional_stop_location_main) && !empty($bookingSel->additional_stop_location_main)){
-                $more_additional_stop_location_main = $bookingSel->additional_stop_location_main.', '.$additional_stop_location;
-            }
-            else{
+            if (isset($bookingSel->additional_stop_location_main) && !empty($bookingSel->additional_stop_location_main)) {
+                $more_additional_stop_location_main = $bookingSel->additional_stop_location_main . ', ' . $additional_stop_location;
+            } else {
                 $more_additional_stop_location_main = $additional_stop_location;
             }
             $sql = DB::table('tbl_booking')
@@ -2576,22 +2563,27 @@ class Booking extends Model
                 ]);
         }
         return $sql;
-    }// end of additionalStop
+    } // end of additionalStop
 
-    public static function driverMessageSel($driver_id,$booking_id,$driver_process_status_id)
+    public static function driverMessageSel($driver_id, $booking_id, $driver_process_status_id)
     {
         $sql = DB::table('tbl_booking_driver_message as bdm');
         $sql = $sql->where('bdm.user_id', $driver_id);
         $sql = $sql->where('bdm.booking_id', $booking_id);
         $sql = $sql->where('bdm.driver_process_status_id', $driver_process_status_id);
-        $sql = $sql->orderBy('bdm.id','desc');
+        $sql = $sql->orderBy('bdm.id', 'desc');
         $sql = $sql->first();
         return $sql;
     }
 
-    public function updateSupplierChargeAmount($id, $admin_ids,$supplier_charge_amt,$supplier_tolls_amt,$supplier_parking_amt,$driver_charges
-    )
-    {
+    public function updateSupplierChargeAmount(
+        $id,
+        $admin_ids,
+        $supplier_charge_amt,
+        $supplier_tolls_amt,
+        $supplier_parking_amt,
+        $driver_charges
+    ) {
         DB::table('tbl_booking')
             ->where('id', $id)
             // ->where('confirm_by', $admin_ids)
@@ -2600,30 +2592,30 @@ class Booking extends Model
                 // 'supplier_tolls_amt' => isset($supplier_tolls_amt)?$supplier_tolls_amt:0,
                 // 'supplier_parking_amt' => isset($supplier_parking_amt)?$supplier_parking_amt:0,
 
-                'driver_waiting_charge_amt_title' => isset($driver_charges['driver_waiting_charge_amt_title'])?$driver_charges['driver_waiting_charge_amt_title']:'',
-                'driver_waiting_charge_amt' => isset($driver_charges['driver_waiting_charge_amt'])?$driver_charges['driver_waiting_charge_amt']:0,
-                'driver_additional_amt_title' => isset($driver_charges['driver_additional_amt_title'])?$driver_charges['driver_additional_amt_title']:'',
-                'driver_additional_amt' => isset($driver_charges['driver_additional_amt'])?$driver_charges['driver_additional_amt']:0,
-                'driver_airport_transfer_charge_title' => isset($driver_charges['driver_airport_transfer_charge_title'])?$driver_charges['driver_airport_transfer_charge_title']:'',
-                'driver_airport_transfer_charge' => isset($driver_charges['driver_airport_transfer_charge'])?$driver_charges['driver_airport_transfer_charge']:0,
-                'driver_disposal_charge_title' => isset($driver_charges['driver_disposal_charge_title'])?$driver_charges['driver_disposal_charge_title']:'',
-                'driver_disposal_charge' => isset($driver_charges['driver_disposal_charge'])?$driver_charges['driver_disposal_charge']:0,
-                'driver_tolls_charge_title' => isset($driver_charges['driver_tolls_charge_title'])?$driver_charges['driver_tolls_charge_title']:'',
-                'driver_tolls_charge' => isset($driver_charges['driver_tolls_charge'])?$driver_charges['driver_tolls_charge']:0,
-                'driver_parking_charge_title' => isset($driver_charges['driver_parking_charge_title'])?$driver_charges['driver_parking_charge_title']:'',
-                'driver_parking_charge' => isset($driver_charges['driver_parking_charge'])?$driver_charges['driver_parking_charge']:0,
-                'driver_late_night_surcharge_title' => isset($driver_charges['driver_late_night_surcharge_title'])?$driver_charges['driver_late_night_surcharge_title']:'',
-                'driver_late_night_surcharge' => isset($driver_charges['driver_late_night_surcharge'])?$driver_charges['driver_late_night_surcharge']:0,
-                'driver_early_morning_surcharge_title' => isset($driver_charges['driver_early_morning_surcharge_title'])?$driver_charges['driver_early_morning_surcharge_title']:'',
-                'driver_early_morning_surcharge' => isset($driver_charges['driver_early_morning_surcharge'])?$driver_charges['driver_early_morning_surcharge']:0,
-                'driver_other_charge_title' => isset($driver_charges['driver_other_charge_title'])?$driver_charges['driver_other_charge_title']:'',
-                'driver_other_charge' => isset($driver_charges['driver_other_charge'])?$driver_charges['driver_other_charge']:0,
-                'driver_tax_title' => isset($driver_charges['driver_tax_title'])?$driver_charges['driver_tax_title']:'',
-                'driver_tax' => isset($driver_charges['driver_tax'])?$driver_charges['driver_tax']:0
+                'driver_waiting_charge_amt_title' => isset($driver_charges['driver_waiting_charge_amt_title']) ? $driver_charges['driver_waiting_charge_amt_title'] : '',
+                'driver_waiting_charge_amt' => isset($driver_charges['driver_waiting_charge_amt']) ? $driver_charges['driver_waiting_charge_amt'] : 0,
+                'driver_additional_amt_title' => isset($driver_charges['driver_additional_amt_title']) ? $driver_charges['driver_additional_amt_title'] : '',
+                'driver_additional_amt' => isset($driver_charges['driver_additional_amt']) ? $driver_charges['driver_additional_amt'] : 0,
+                'driver_airport_transfer_charge_title' => isset($driver_charges['driver_airport_transfer_charge_title']) ? $driver_charges['driver_airport_transfer_charge_title'] : '',
+                'driver_airport_transfer_charge' => isset($driver_charges['driver_airport_transfer_charge']) ? $driver_charges['driver_airport_transfer_charge'] : 0,
+                'driver_disposal_charge_title' => isset($driver_charges['driver_disposal_charge_title']) ? $driver_charges['driver_disposal_charge_title'] : '',
+                'driver_disposal_charge' => isset($driver_charges['driver_disposal_charge']) ? $driver_charges['driver_disposal_charge'] : 0,
+                'driver_tolls_charge_title' => isset($driver_charges['driver_tolls_charge_title']) ? $driver_charges['driver_tolls_charge_title'] : '',
+                'driver_tolls_charge' => isset($driver_charges['driver_tolls_charge']) ? $driver_charges['driver_tolls_charge'] : 0,
+                'driver_parking_charge_title' => isset($driver_charges['driver_parking_charge_title']) ? $driver_charges['driver_parking_charge_title'] : '',
+                'driver_parking_charge' => isset($driver_charges['driver_parking_charge']) ? $driver_charges['driver_parking_charge'] : 0,
+                'driver_late_night_surcharge_title' => isset($driver_charges['driver_late_night_surcharge_title']) ? $driver_charges['driver_late_night_surcharge_title'] : '',
+                'driver_late_night_surcharge' => isset($driver_charges['driver_late_night_surcharge']) ? $driver_charges['driver_late_night_surcharge'] : 0,
+                'driver_early_morning_surcharge_title' => isset($driver_charges['driver_early_morning_surcharge_title']) ? $driver_charges['driver_early_morning_surcharge_title'] : '',
+                'driver_early_morning_surcharge' => isset($driver_charges['driver_early_morning_surcharge']) ? $driver_charges['driver_early_morning_surcharge'] : 0,
+                'driver_other_charge_title' => isset($driver_charges['driver_other_charge_title']) ? $driver_charges['driver_other_charge_title'] : '',
+                'driver_other_charge' => isset($driver_charges['driver_other_charge']) ? $driver_charges['driver_other_charge'] : 0,
+                'driver_tax_title' => isset($driver_charges['driver_tax_title']) ? $driver_charges['driver_tax_title'] : '',
+                'driver_tax' => isset($driver_charges['driver_tax']) ? $driver_charges['driver_tax'] : 0
             ]);
         return $supplier_charge_amt;
     }
-    public function updateDriverChargeAmount($id, $admin_ids,$driver_waiting_charge_amt_title,$driver_waiting_charge_amt,$driver_additional_amt_title,$driver_additional_amt,$driver_airport_transfer_charge_title,$driver_airport_transfer_charge,$driver_disposal_charge_title,$driver_disposal_charge,$driver_tolls_charge_title,$driver_tolls_charge,$driver_parking_charge_title,$driver_parking_charge,$driver_late_night_surcharge_title,$driver_late_night_surcharge,$driver_early_morning_surcharge_title,$driver_early_morning_surcharge,$driver_other_charge_title,$driver_other_charge,$driver_tax_title,$driver_tax)
+    public function updateDriverChargeAmount($id, $admin_ids, $driver_waiting_charge_amt_title, $driver_waiting_charge_amt, $driver_additional_amt_title, $driver_additional_amt, $driver_airport_transfer_charge_title, $driver_airport_transfer_charge, $driver_disposal_charge_title, $driver_disposal_charge, $driver_tolls_charge_title, $driver_tolls_charge, $driver_parking_charge_title, $driver_parking_charge, $driver_late_night_surcharge_title, $driver_late_night_surcharge, $driver_early_morning_surcharge_title, $driver_early_morning_surcharge, $driver_other_charge_title, $driver_other_charge, $driver_tax_title, $driver_tax)
     {
         DB::table('tbl_booking')
             ->where('id', $id)
@@ -2653,7 +2645,7 @@ class Booking extends Model
         return $driver_waiting_charge_amt;
     }
 
-    public function updateAdminChargeAmount($id, $admin_ids,$partner_id,$admin_charge_amt,$driver_charges)
+    public function updateAdminChargeAmount($id, $admin_ids, $partner_id, $admin_charge_amt, $driver_charges)
     {
         DB::table('tbl_booking')
             ->where('id', $id)
@@ -2661,33 +2653,33 @@ class Booking extends Model
             // ->where('partner_id', $partner_id)
             ->update([
                 'admin_charge_amt' => $admin_charge_amt,
-                'supplier_charge_amt' => isset($driver_charges['supplier_charge_amt'])?$driver_charges['supplier_charge_amt']:0,
+                'supplier_charge_amt' => isset($driver_charges['supplier_charge_amt']) ? $driver_charges['supplier_charge_amt'] : 0,
 
-                'driver_waiting_charge_amt_title' => isset($driver_charges['driver_waiting_charge_amt_title'])?$driver_charges['driver_waiting_charge_amt_title']:'',
-                'driver_waiting_charge_amt' => isset($driver_charges['driver_waiting_charge_amt'])?$driver_charges['driver_waiting_charge_amt']:0,
-                'driver_additional_amt_title' => isset($driver_charges['driver_additional_amt_title'])?$driver_charges['driver_additional_amt_title']:'',
-                'driver_additional_amt' => isset($driver_charges['driver_additional_amt'])?$driver_charges['driver_additional_amt']:0,
-                'driver_airport_transfer_charge_title' => isset($driver_charges['driver_airport_transfer_charge_title'])?$driver_charges['driver_airport_transfer_charge_title']:'',
-                'driver_airport_transfer_charge' => isset($driver_charges['driver_airport_transfer_charge'])?$driver_charges['driver_airport_transfer_charge']:0,
-                'driver_disposal_charge_title' => isset($driver_charges['driver_disposal_charge_title'])?$driver_charges['driver_disposal_charge_title']:'',
-                'driver_disposal_charge' => isset($driver_charges['driver_disposal_charge'])?$driver_charges['driver_disposal_charge']:0,
-                'driver_tolls_charge_title' => isset($driver_charges['driver_tolls_charge_title'])?$driver_charges['driver_tolls_charge_title']:'',
-                'driver_tolls_charge' => isset($driver_charges['driver_tolls_charge'])?$driver_charges['driver_tolls_charge']:0,
-                'driver_parking_charge_title' => isset($driver_charges['driver_parking_charge_title'])?$driver_charges['driver_parking_charge_title']:'',
-                'driver_parking_charge' => isset($driver_charges['driver_parking_charge'])?$driver_charges['driver_parking_charge']:0,
-                'driver_late_night_surcharge_title' => isset($driver_charges['driver_late_night_surcharge_title'])?$driver_charges['driver_late_night_surcharge_title']:'',
-                'driver_late_night_surcharge' => isset($driver_charges['driver_late_night_surcharge'])?$driver_charges['driver_late_night_surcharge']:0,
-                'driver_early_morning_surcharge_title' => isset($driver_charges['driver_early_morning_surcharge_title'])?$driver_charges['driver_early_morning_surcharge_title']:'',
-                'driver_early_morning_surcharge' => isset($driver_charges['driver_early_morning_surcharge'])?$driver_charges['driver_early_morning_surcharge']:0,
-                'driver_other_charge_title' => isset($driver_charges['driver_other_charge_title'])?$driver_charges['driver_other_charge_title']:'',
-                'driver_other_charge' => isset($driver_charges['driver_other_charge'])?$driver_charges['driver_other_charge']:0,
-                'driver_tax_title' => isset($driver_charges['driver_tax_title'])?$driver_charges['driver_tax_title']:'',
-                'driver_tax' => isset($driver_charges['driver_tax'])?$driver_charges['driver_tax']:0
+                'driver_waiting_charge_amt_title' => isset($driver_charges['driver_waiting_charge_amt_title']) ? $driver_charges['driver_waiting_charge_amt_title'] : '',
+                'driver_waiting_charge_amt' => isset($driver_charges['driver_waiting_charge_amt']) ? $driver_charges['driver_waiting_charge_amt'] : 0,
+                'driver_additional_amt_title' => isset($driver_charges['driver_additional_amt_title']) ? $driver_charges['driver_additional_amt_title'] : '',
+                'driver_additional_amt' => isset($driver_charges['driver_additional_amt']) ? $driver_charges['driver_additional_amt'] : 0,
+                'driver_airport_transfer_charge_title' => isset($driver_charges['driver_airport_transfer_charge_title']) ? $driver_charges['driver_airport_transfer_charge_title'] : '',
+                'driver_airport_transfer_charge' => isset($driver_charges['driver_airport_transfer_charge']) ? $driver_charges['driver_airport_transfer_charge'] : 0,
+                'driver_disposal_charge_title' => isset($driver_charges['driver_disposal_charge_title']) ? $driver_charges['driver_disposal_charge_title'] : '',
+                'driver_disposal_charge' => isset($driver_charges['driver_disposal_charge']) ? $driver_charges['driver_disposal_charge'] : 0,
+                'driver_tolls_charge_title' => isset($driver_charges['driver_tolls_charge_title']) ? $driver_charges['driver_tolls_charge_title'] : '',
+                'driver_tolls_charge' => isset($driver_charges['driver_tolls_charge']) ? $driver_charges['driver_tolls_charge'] : 0,
+                'driver_parking_charge_title' => isset($driver_charges['driver_parking_charge_title']) ? $driver_charges['driver_parking_charge_title'] : '',
+                'driver_parking_charge' => isset($driver_charges['driver_parking_charge']) ? $driver_charges['driver_parking_charge'] : 0,
+                'driver_late_night_surcharge_title' => isset($driver_charges['driver_late_night_surcharge_title']) ? $driver_charges['driver_late_night_surcharge_title'] : '',
+                'driver_late_night_surcharge' => isset($driver_charges['driver_late_night_surcharge']) ? $driver_charges['driver_late_night_surcharge'] : 0,
+                'driver_early_morning_surcharge_title' => isset($driver_charges['driver_early_morning_surcharge_title']) ? $driver_charges['driver_early_morning_surcharge_title'] : '',
+                'driver_early_morning_surcharge' => isset($driver_charges['driver_early_morning_surcharge']) ? $driver_charges['driver_early_morning_surcharge'] : 0,
+                'driver_other_charge_title' => isset($driver_charges['driver_other_charge_title']) ? $driver_charges['driver_other_charge_title'] : '',
+                'driver_other_charge' => isset($driver_charges['driver_other_charge']) ? $driver_charges['driver_other_charge'] : 0,
+                'driver_tax_title' => isset($driver_charges['driver_tax_title']) ? $driver_charges['driver_tax_title'] : '',
+                'driver_tax' => isset($driver_charges['driver_tax']) ? $driver_charges['driver_tax'] : 0
             ]);
         return $admin_charge_amt;
     }
 
-    public function updateAdminNote($id, $admin_ids,$partner_id,$admin_note)
+    public function updateAdminNote($id, $admin_ids, $partner_id, $admin_note)
     {
         DB::table('tbl_booking')
             ->where('id', $id)
@@ -2699,30 +2691,28 @@ class Booking extends Model
         return $admin_note;
     }
 
-    public function updateAdminPaymentStatus($id, $admin_ids,$partner_id,$payment_status_check)
+    public function updateAdminPaymentStatus($id, $admin_ids, $partner_id, $payment_status_check)
     {
-        if (in_array(Auth::user()->role_id, [1,2,6])) {
-                $payment_status_check =  $payment_status_check;
-                $payment_status_updated_by = Auth::user()->id;
-                $payment_status_updated_by_role_id = Globallibrary::getRoleId(Auth::user()->id);
-                $payment_status_updated_date = date('Y-m-d H:i:s');
-                DB::table('tbl_booking')
-                    ->where('id', $id)
-                    // ->where('confirm_by', $admin_ids)
-                    // ->where('partner_id', $partner_id)
-                    ->update([
-                        'payment_status' => $payment_status_check,
-                        'payment_status_updated_by' => $payment_status_updated_by,
-                        'payment_status_updated_by_role_id' => $payment_status_updated_by_role_id,
-                        'payment_status_updated_date' => $payment_status_updated_date
-                    ]);
-                    $payment_status = $payment_status_check;
-        }
-        else{
+        if (in_array(Auth::user()->role_id, [1, 2, 6])) {
+            $payment_status_check =  $payment_status_check;
+            $payment_status_updated_by = Auth::user()->id;
+            $payment_status_updated_by_role_id = Globallibrary::getRoleId(Auth::user()->id);
+            $payment_status_updated_date = date('Y-m-d H:i:s');
+            DB::table('tbl_booking')
+                ->where('id', $id)
+                // ->where('confirm_by', $admin_ids)
+                // ->where('partner_id', $partner_id)
+                ->update([
+                    'payment_status' => $payment_status_check,
+                    'payment_status_updated_by' => $payment_status_updated_by,
+                    'payment_status_updated_by_role_id' => $payment_status_updated_by_role_id,
+                    'payment_status_updated_date' => $payment_status_updated_date
+                ]);
+            $payment_status = $payment_status_check;
+        } else {
             $payment_status = 'No Permission to update payment status';
         }
         return $payment_status;
-
     }
 
     // start of updateStatus
@@ -2734,16 +2724,16 @@ class Booking extends Model
                 'status' => $status_val
             ]);
         return $status_val;
-    }// end of updateStatus
+    } // end of updateStatus
 
     // start of bookingDelete
     public function bookingDelete($id)
     {
-               DB::table('tbl_booking_additional_stop_location')->where('booking_id', $id)->delete();
-               DB::table('tbl_booking_childs')->where('booking_id', $id)->delete();
-               DB::table('tbl_booking_driver_location_track')->where('booking_id', $id)->delete();
-               DB::table('tbl_booking_driver_message')->where('booking_id', $id)->delete();
-               DB::table('tbl_booking_driver_status_change_history')->where('booking_id', $id)->delete();
+        DB::table('tbl_booking_additional_stop_location')->where('booking_id', $id)->delete();
+        DB::table('tbl_booking_childs')->where('booking_id', $id)->delete();
+        DB::table('tbl_booking_driver_location_track')->where('booking_id', $id)->delete();
+        DB::table('tbl_booking_driver_message')->where('booking_id', $id)->delete();
+        DB::table('tbl_booking_driver_status_change_history')->where('booking_id', $id)->delete();
         $sql = DB::table('tbl_booking')->where('id', $id)->delete();
         return $sql;
     }
@@ -2803,9 +2793,9 @@ class Booking extends Model
     {
         $max_display_order = DB::table('tbl_location')->orderBy('display_order', 'DESC')->first()->display_order;
         $current_id = DB::table('tbl_location')->insertGetId([
-            'location_name' => isset($datas['location_name'])?$datas['location_name']:'',
-            'latitude' => isset($datas['latitude'])?$datas['latitude']:'',
-            'longitude' => isset($datas['longitude'])?$datas['longitude']:'',
+            'location_name' => isset($datas['location_name']) ? $datas['location_name'] : '',
+            'latitude' => isset($datas['latitude']) ? $datas['latitude'] : '',
+            'longitude' => isset($datas['longitude']) ? $datas['longitude'] : '',
             'display_order' => $max_display_order + 1,
             'status' => 1
         ]);
@@ -2816,6 +2806,4 @@ class Booking extends Model
         $sql = DB::table('tbl_booking_additional_stop_location')->where('id', $id)->delete();
         return $sql;
     }
-
-
 }

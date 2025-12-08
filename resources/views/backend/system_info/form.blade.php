@@ -90,9 +90,9 @@
 @endsection
 
 @section('script')
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
+    <script src="{{asset('backend_assets/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
             type="text/javascript"></script>
-    <script src="{{url('resources/views/backend/system_info/validation.js')}}" type="text/javascript"></script>
+    <script src="{{url('backend-js/system_info/validation.js')}}" type="text/javascript"></script>
 
     <script>
         $( "#width_calculate,#height_calculate" ).keyup(function() {

@@ -52,9 +52,9 @@
 </div>
 <script>
     CKEDITOR.replace('email_description_driver_process_status_{{ $bookingInfo->id }}' ,{
-        filebrowserBrowseUrl : '{{RESOURCES_GLOBAL_ASSETS }}/responsive_filemanager/filemanager/dialog.php?type=2&editor=ckeditor&fldr=',
-        filebrowserUploadUrl : '{{RESOURCES_GLOBAL_ASSETS }}/responsive_filemanager/filemanager/dialog.php?type=2&editor=ckeditor&fldr=',
-        filebrowserImageBrowseUrl : '{{RESOURCES_GLOBAL_ASSETS }}/responsive_filemanager/filemanager/dialog.php?type=1&editor=ckeditor&fldr=',
+        filebrowserBrowseUrl : '{{ asset("global_assets/responsive_filemanager/filemanager/dialog.php") }}?type=2&editor=ckeditor&fldr=',
+        filebrowserUploadUrl : '{{ asset("global_assets/responsive_filemanager/filemanager/dialog.php") }}?type=2&editor=ckeditor&fldr=',
+        filebrowserImageBrowseUrl : '{{ asset("global_assets/responsive_filemanager/filemanager/dialog.php") }}?type=1&editor=ckeditor&fldr=',
         width: '100%',
         height: 500
     });

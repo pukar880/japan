@@ -53,18 +53,18 @@ $driver_issues = (\Session::get('driver_issues'))?\Session::get('driver_issues')
 @extends('backend.template.main_template')
 @section('site_title')<title>{{ $title ?? config('app.name') }}</title>@endsection
 @section('css')
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-multi-select/css/multi-select.css')}}" rel="stylesheet" type="text/css" />
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/select2/css/select2.min.css')}}" rel="stylesheet" type="text/css">
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/select2/css/select2-bootstrap.min.css')}}" rel="stylesheet" type="text/css">
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-touchspin/bootstrap.touchspin.css')}}" rel="stylesheet" type="text/css" />
+<link href="{{asset('backend_assets/global/plugins/jquery-multi-select/css/multi-select.css')}}" rel="stylesheet" type="text/css" />
+<link href="{{asset('backend_assets/global/plugins/select2/css/select2.min.css')}}" rel="stylesheet" type="text/css">
+<link href="{{asset('backend_assets/global/plugins/select2/css/select2-bootstrap.min.css')}}" rel="stylesheet" type="text/css">
+<link href="{{asset('backend_assets/global/plugins/bootstrap-touchspin/bootstrap.touchspin.css')}}" rel="stylesheet" type="text/css" />
 
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css')}}" rel="stylesheet" type="text/css" />
+<link href="{{asset('backend_assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css')}}" rel="stylesheet" type="text/css" />
 
 
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css')}}" rel="stylesheet" type="text/css" />
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css')}}" rel="stylesheet" type="text/css" />
-<link href="{{url(RESOURCES_BACK_ASSETS.'/global/css/plugins.min.css')}}" rel="stylesheet" type="text/css" />
-<link href="{{url(RESOURCES_BACK_ASSETS.'/layouts/layout/css/bootstrap-lightbox.min.css')}}" rel="stylesheet" type="text/css" />
+<link href="{{asset('backend_assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css')}}" rel="stylesheet" type="text/css" />
+<link href="{{asset('backend_assets/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css')}}" rel="stylesheet" type="text/css" />
+<link href="{{asset('backend_assets/global/css/plugins.min.css')}}" rel="stylesheet" type="text/css" />
+<link href="{{asset('layouts/layout/css/bootstrap-lightbox.min.css')}}" rel="stylesheet" type="text/css" />
 
 <style>
     /*Set the size of the div element that contains the map */
@@ -160,8 +160,8 @@ $driver_issues = (\Session::get('driver_issues'))?\Session::get('driver_issues')
                                 <option value="">Select One</option>
                                 @if(isset($partners) && !empty($partners) && count($partners)>0)
                                 @foreach($partners as $val)
-                                <option value="{{ $val->id }}" @if(isset($bookingSel->partner_id) && $bookingSel->partner_id==$val->id) 
-                                    selected 
+                                <option value="{{ $val->id }}" @if(isset($bookingSel->partner_id) && $bookingSel->partner_id==$val->id)
+                                    selected
                                     @elseif(isset($partner_id) && $partner_id==$val->id)
                                     selected
                                     @endif >
@@ -190,7 +190,7 @@ $driver_issues = (\Session::get('driver_issues'))?\Session::get('driver_issues')
                                 @endif
                             </select>
                         </div>
-                       
+
                     </div>
 
                     <div class="form-group">
@@ -670,21 +670,21 @@ $driver_issues = (\Session::get('driver_issues'))?\Session::get('driver_issues')
 
 
 @section('script')
-<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-validation/js/jquery.validate.min.js')}}" type="text/javascript"></script>
-<script src="{{url('resources/views/backend/booking/validation.js')}}" type="text/javascript"></script>
-<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/select2/js/select2.full.min.js')}}" type="text/javascript"></script>
+<script src="{{asset('backend_assets/global/plugins/jquery-validation/js/jquery.validate.min.js')}}" type="text/javascript"></script>
+<script src="{{url('backend-js/booking/validation.js')}}" type="text/javascript"></script>
+<script src="{{asset('backend_assets/global/plugins/select2/js/select2.full.min.js')}}" type="text/javascript"></script>
 
-<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-touchspin/bootstrap.touchspin.js')}}" type="text/javascript"></script>
-<script src="{{url('resources/views/backend/booking/components-bootstrap-touchspin.js')}}" type="text/javascript"></script>
+<script src="{{asset('backend_assets/global/plugins/bootstrap-touchspin/bootstrap.touchspin.js')}}" type="text/javascript"></script>
+<script src="{{url('backend-js/booking/components-bootstrap-touchspin.js')}}" type="text/javascript"></script>
 
-{{-- <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js')}}" type="text/javascript"></script>--}}
-<script src="{{url('resources/views/backend/booking/bootstrap-switch.js')}}" type="text/javascript"></script>
+{{-- <script src="{{asset('backend_assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js')}}" type="text/javascript"></script>--}}
+<script src="{{url('backend-js/booking/bootstrap-switch.js')}}" type="text/javascript"></script>
 
-<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js')}}" type="text/javascript"></script>
-<script src="{{url(RESOURCES_BACK_ASSETS.'/pages/scripts/components-date-time-pickers.min.js')}}" type="text/javascript"></script>
-<script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js')}}" type="text/javascript"></script>
-<script src="{{url('resources/views/backend/booking/ajax.js')}}" type="text/javascript"></script>
-<script src="{{url(RESOURCES_BACK_ASSETS.'/layouts/layout/scripts/bootstrap-lightbox.min.js')}}" type="text/javascript"></script>
+<script src="{{asset('backend_assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js')}}" type="text/javascript"></script>
+<script src="{{asset('pages/scripts/components-date-time-pickers.min.js')}}" type="text/javascript"></script>
+<script src="{{asset('backend_assets/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js')}}" type="text/javascript"></script>
+<script src="{{url('backend-js/booking/ajax.js')}}" type="text/javascript"></script>
+<script src="{{asset('layouts/layout/scripts/bootstrap-lightbox.min.js')}}" type="text/javascript"></script>
 <script>
     $('#additional_stop').on('change.bootstrapSwitch', function(e) {
         //            console.log(e.target.checked);

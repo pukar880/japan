@@ -1,9 +1,9 @@
 @extends('backend.template.main_template')
 @section('site_title')<title>{{ $title ?? config('app.name') }}</title>@endsection
 @section('css')
-    <link href="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css')}}"
+    <link href="{{asset('backend_assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css')}}"
           rel="stylesheet" type="text/css"/>
-    <link href="{{url(RESOURCES_BACK_ASSETS.'/layouts/layout/css/bootstrap-lightbox.min.css')}}" rel="stylesheet"
+    <link href="{{asset('layouts/layout/css/bootstrap-lightbox.min.css')}}" rel="stylesheet"
           type="text/css"/>
 @endsection
 
@@ -252,12 +252,12 @@
 @endsection
 
 @section('script')
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
+    <script src="{{asset('backend_assets/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
             type="text/javascript"></script>
-    <script src="{{url('resources/views/backend/cms/validation.js')}}" type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js')}}"
+    <script src="{{url('backend-js/cms/validation.js')}}" type="text/javascript"></script>
+    <script src="{{asset('backend_assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js')}}"
             type="text/javascript"></script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/layouts/layout/scripts/bootstrap-lightbox.min.js')}}"
+    <script src="{{asset('layouts/layout/scripts/bootstrap-lightbox.min.js')}}"
             type="text/javascript"></script>
     <script>
         $("#btnRefresh").click(function () {
@@ -273,12 +273,12 @@
             $('span.meta-description-seo').html(meta_description);
         }
     </script>
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/ckeditor/ckeditor.js')}}" type="text/javascript"></script>
+    <script src="{{asset('backend_assets/global/plugins/ckeditor/ckeditor.js')}}" type="text/javascript"></script>
     <script>
         var options = {
-            filebrowserBrowseUrl: '{{RESOURCES_GLOBAL_ASSETS }}/responsive_filemanager/filemanager/dialog.php?type=2&editor=ckeditor&fldr=',
-            filebrowserUploadUrl: '{{RESOURCES_GLOBAL_ASSETS }}/responsive_filemanager/filemanager/dialog.php?type=2&editor=ckeditor&fldr=',
-            filebrowserImageBrowseUrl: '{{RESOURCES_GLOBAL_ASSETS }}/responsive_filemanager/filemanager/dialog.php?type=1&editor=ckeditor&fldr=',
+            filebrowserBrowseUrl: '{{ asset("global_assets/responsive_filemanager/filemanager/dialog.php") }}?type=2&editor=ckeditor&fldr=',
+            filebrowserUploadUrl: '{{ asset("global_assets/responsive_filemanager/filemanager/dialog.php") }}?type=2&editor=ckeditor&fldr=',
+            filebrowserImageBrowseUrl: '{{ asset("global_assets/responsive_filemanager/filemanager/dialog.php") }}?type=1&editor=ckeditor&fldr=',
             width: '100%',
             height: 800,
             uiColor: '#9AB8F3'

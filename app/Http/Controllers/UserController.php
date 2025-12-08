@@ -189,8 +189,8 @@ class UserController extends Controller
             $request->session()->put('website', $website);
             // $request->session()->flash('website', $website);
             // \Session::flash('website', $website);
-            
-            
+
+
             if (Str::length($datas['contact_no']) < 10 || Str::length($datas['contact_no']) > 15) {
                 Globallibrary::getFlashSessionMessage('error', '', 'Contact No. length must be between 10 - 15');
                 if(isset($datas['role_id_uri']) && !empty($datas['role_id_uri']) && $datas['role_id_uri'] != null){
@@ -201,7 +201,7 @@ class UserController extends Controller
                 }
                 else{
                     return redirect(ADMIN . '/user/add');
-                }                
+                }
                 // return redirect()->back();
             }
 
@@ -215,7 +215,7 @@ class UserController extends Controller
                 }
                 else{
                     return redirect(ADMIN . '/user/add');
-                }                
+                }
                 // return redirect()->back();
             }
 
@@ -230,11 +230,11 @@ class UserController extends Controller
                 }
                 else{
                     return redirect(ADMIN . '/user/add');
-                }                
+                }
                 // return redirect()->back();
             }
         }
-            
+
             // $checkExistEmailCount = $this->user->checkEmail($datas['email']);
             // if ($checkExistEmailCount > 0) {
             //     Globallibrary::getFlashSessionMessage('error', '', 'Your input email is already used by another.');
@@ -246,7 +246,7 @@ class UserController extends Controller
             //     }
             //     else{
             //         return redirect(ADMIN . '/user/add');
-            //     }                
+            //     }
             //     // return redirect()->back();
             // }
 
@@ -262,13 +262,13 @@ class UserController extends Controller
                     }
                     else{
                         return redirect(ADMIN . '/user/add');
-                    }                
+                    }
                     // return redirect()->back();
                 }
             }
-            
-            if ($validator->fails()) {             
-                Globallibrary::getFlashSessionMessage('error', '', $validator);                
+
+            if ($validator->fails()) {
+                Globallibrary::getFlashSessionMessage('error', '', $validator);
                 if(isset($datas['role_id_uri']) && !empty($datas['role_id_uri']) && $datas['role_id_uri'] != null){
                     return redirect(ADMIN . '/user/add?role='.$datas['role_id_uri']);
                 }
@@ -282,7 +282,7 @@ class UserController extends Controller
                 // return redirect(ADMIN . '/user/add')
                 //     ->withErrors($validator)
                 //     ->withInput()->with('error', $validator);
-                
+
             }
             if ($datas['role_id'] == 4) {
                 if (in_array(Auth::user()->role_id, [1, 2, 6])) {
@@ -296,7 +296,7 @@ class UserController extends Controller
                         }
                         else{
                             return redirect(ADMIN . '/user/add');
-                        }                
+                        }
                         // return redirect()->back();
                     }
                     $validator = Validator::make($request->all(), [
@@ -308,7 +308,7 @@ class UserController extends Controller
                     'license_expired_date' => 'required'
                 ]);
             }
-            
+
             if ($validator->fails()) {
                 Globallibrary::getFlashSessionMessage('error', '', $validator);
                 if(isset($datas['role_id_uri']) && !empty($datas['role_id_uri']) && $datas['role_id_uri'] != null){
@@ -319,13 +319,13 @@ class UserController extends Controller
                 }
                 else{
                     return redirect(ADMIN . '/user/add');
-                }                
+                }
                 // return redirect()->back();
                 // return redirect(ADMIN.'/user/add')
                 //     ->withErrors($validator)
                 //     ->withInput()->with('error', $validator);
             }
-            
+
             if (Input::hasFile('image')) {
                 $file = Input::file('image');
                 $ext = $file->getClientOriginalExtension();
@@ -340,7 +340,7 @@ class UserController extends Controller
                     }
                     else{
                         return redirect(ADMIN . '/user/add');
-                    } 
+                    }
                 }
                 $image_name = "profile_" . date('YmdHis') . ".{$ext}";
                 $directory = RESOURCES_UPLOADS . '/profile/';
@@ -407,7 +407,7 @@ class UserController extends Controller
             $id = Globallibrary::decode($datas['user_id']);
             // $validator = Validator::make($request->all(), [
             //     'name' => 'required',
-            //     'email' => 'required|email:rfc|unique:users,email,' . $id,                
+            //     'email' => 'required|email:rfc|unique:users,email,' . $id,
             //     'contact_no' => 'required|numeric|min:10|max:10'
             // ]);
 
@@ -418,7 +418,7 @@ class UserController extends Controller
             ]);
             if($datas['role_id'] != 4){
                 $validator = Validator::make($request->all(), [
-                    'email' => 'required|email:rfc|unique:users,email,' . $id, 
+                    'email' => 'required|email:rfc|unique:users,email,' . $id,
                 ]);
             }
 
@@ -438,7 +438,7 @@ class UserController extends Controller
                 }
                 else{
                     return redirect(ADMIN . '/user/edit/' . $datas['user_id']);
-                }                
+                }
                 // return redirect()->back();
             }
 

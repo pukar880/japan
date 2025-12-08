@@ -139,9 +139,9 @@
 @endsection
 
 @section('script')
-    <script src="{{url(RESOURCES_BACK_ASSETS.'/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
+    <script src="{{asset('backend_assets/global/plugins/jquery-validation/js/jquery.validate.min.js')}}"
             type="text/javascript"></script>
-    <script src="{{url('resources/views/backend/location/validation.js')}}" type="text/javascript"></script>
+    <script src="{{url('backend-js/location/validation.js')}}" type="text/javascript"></script>
 
     {{-- <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCCBE4uaWttk4iPpmwgzc-PJmZqWLcU-eA&libraries=places"></script> --}}
     {{-- <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBai5rw5PFE37T18ZQmvVPIlZnEKEHU8Vw&libraries=places"></script> --}}

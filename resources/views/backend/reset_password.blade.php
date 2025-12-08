@@ -11,7 +11,7 @@
     <base href="{{url(ADMIN)}}">
     <!--begin::Web font -->
     {{--<script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.16/webfont.js"></script>--}}
-    {{--    <script src="{{url(RESOURCES_BACK_ASSETS.'/login/app/js/webfont.js')}}"></script>--}}
+    {{--    <script src="{{asset('backend_assets/login/app/js/webfont.js')}}"></script>--}}
     <script>
         var js_base_url = '<?php echo url(ADMIN); ?>';
         WebFont.load({
@@ -24,12 +24,12 @@
 
     <!--end::Web font -->
     <!--begin::Base Styles -->
-    <link href="{{url(RESOURCES_BACK_ASSETS.'/login/vendors/base/vendors.bundle.css')}}" rel="stylesheet"
+    <link href="{{asset('backend_assets/login/vendors/base/vendors.bundle.css')}}" rel="stylesheet"
           type="text/css"/>
-    <link href="{{url(RESOURCES_BACK_ASSETS.'/login/demo/default/base/style.bundle.css')}}" rel="stylesheet"
+    <link href="{{asset('backend_assets/login/demo/default/base/style.bundle.css')}}" rel="stylesheet"
           type="text/css"/>
     <!--end::Base Styles -->
-    <link rel="shortcut icon" href="{{url(RESOURCES_BACK_ASSETS.'/login/demo/default/media/img/logo/favicon.ico')}}"/>
+    <link rel="shortcut icon" href="{{asset('backend_assets/login/demo/default/media/img/logo/favicon.ico')}}"/>
 </head>
 <!-- end::Head -->
 <!-- end::Body -->
@@ -44,7 +44,7 @@
                     <div class="m-login__wrapper">
                         <div class="m-login__logo">
                             <a href="#">
-                                <img src="{{url(RESOURCES_BACK_ASSETS.'/login/app/media/img/logos/logo-2.png')}}">
+                                <img src="{{asset('backend_assets/login/app/media/img/logos/logo-2.png')}}">
                             </a>
                         </div>
                         <div class="m-login__signin">
@@ -100,7 +100,7 @@
             </div>
         </div>
         <div class="m-grid__item m-grid__item--fluid m-grid m-grid--center m-grid--hor m-grid__item--order-tablet-and-mobile-1	m-login__content"
-             style="background-image: url({{url(RESOURCES_BACK_ASSETS.'/login/app/media/img//bg/bg-4.jpg')}})">
+             style="background-image: url({{asset('backend_assets/login/app/media/img//bg/bg-4.jpg')}})">
             <div class="m-grid__item m-grid__item--middle">
                 <h3 class="m-login__welcome">
                     Join Our Community
@@ -116,8 +116,8 @@
 </div>
 <!-- end:: Page -->
 <!--begin::Base Scripts -->
-<script src="{{url(RESOURCES_BACK_ASSETS.'/login/vendors/base/vendors.bundle.js')}}" type="text/javascript"></script>
-<script src="{{url(RESOURCES_BACK_ASSETS.'/login/demo/default/base/scripts.bundle.js')}}"
+<script src="{{asset('backend_assets/login/vendors/base/vendors.bundle.js')}}" type="text/javascript"></script>
+<script src="{{asset('backend_assets/login/demo/default/base/scripts.bundle.js')}}"
         type="text/javascript"></script>
 <!--end::Base Scripts -->
 <!--begin::Page Snippets -->
